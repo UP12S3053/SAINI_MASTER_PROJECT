@@ -1,0 +1,27 @@
+[
+    {
+        "path":  "02_SOURCE_CODE/DEVELOPING/STUDENT_MASTER/student_master_writer.py",
+        "sha256":  "1a288bb262d3ef8dd7e43d42f7fdfe16f4b703ced23de4e9bcfd7314cbed2619",
+        "bytes":  84166
+    },
+    {
+        "path":  "08_TESTING/BASELINE_SYNTHETIC/test_student_master_writer.py",
+        "sha256":  "b6f1947a05a32ac7df2ad8f4fc362cd9c0b7a1be59333e1bc57ae17578937acc",
+        "bytes":  52077
+    },
+    {
+        "path":  "02_SOURCE_CODE/DEVELOPING/EDUNEXA_PLATFORM/services/csv_service.py",
+        "sha256":  "2f023cbad5a05747c959359964bfeb2aa8787f41541ef1fb40956ebd19b3795f",
+        "bytes":  4147
+    },
+    {
+        "path":  "02_SOURCE_CODE/DEVELOPING/CSV_SYNC/edunexa_csv/safety.py",
+        "sha256":  "854b34b189a231028a321d37bdbe03fc309b922ad65762d4f7b402bed6c491fe",
+        "bytes":  8083
+    },
+    {
+        "path":  "02_SOURCE_CODE/DEVELOPING/PROJECT_GOVERNANCE/exclusions.py",
+        "sha256":  "a54dd33e748b3ecc26fc26c94528ded11fd62366a850619a96d2a60b3bf8170d",
+        "bytes":  497
+    }
+]

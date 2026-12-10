@@ -1,0 +1,52 @@
+{
+    "branch":  "cursor/task129-source-repair-5fa3",
+    "pins":  {
+                 "audit_candidate":  {
+                                         "result":  "MATCH",
+                                         "sha256":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312"
+                                     },
+                 "library_final":  {
+                                       "result":  "FROZEN_MATCH",
+                                       "sha256":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5"
+                                   },
+                 "d_noncanonical":  {
+                                        "result":  "PRESERVED_MATCH",
+                                        "sha256":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386"
+                                    }
+             },
+    "invariants":  {
+                       "Security_Approval":  "NOT_GRANTED",
+                       "AUTH_OS_APPLY":  "NOT",
+                       "R1_R9":  "OPEN",
+                       "production":  "NOT",
+                       "Runtime_G1_G2_LIVE":  "NOT_AUTHORIZED",
+                       "retain_runtime_refusal":  "AFFIRMED",
+                       "WinDLL_native":  "NOT_PERFORMED",
+                       "network":  "NOT"
+                   },
+    "base_commit":  "d40a93825f76ab546530d088d838dd0a546e5ea2",
+    "offline_suites":  [
+                           {
+                               "result":  "OK",
+                               "name":  "foundation_guards+student_master+edunexa_*",
+                               "tests":  205
+                           },
+                           {
+                               "result":  "OK",
+                               "name":  "subject_wizard_core",
+                               "tests":  5
+                           }
+                       ],
+    "isolate":  "D:\\EDUNEXA_TASK129_SOURCE_REPAIR",
+    "recorded_asia_calcutta":  "2026-12-10 22:56:51 IST",
+    "task":  "TASK129",
+    "status":  "TASK129_SOURCE_REPAIR_COMPLETE — R1_R9_OPEN — NO_RUNTIME",
+    "counts":  {
+                   "tests_skipped":  0,
+                   "inspected":  12,
+                   "tests_passed":  210,
+                   "fixed":  9,
+                   "tests_failed":  0,
+                   "tests_blocked":  8
+               }
+}

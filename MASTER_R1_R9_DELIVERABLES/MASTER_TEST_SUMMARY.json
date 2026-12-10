@@ -1,0 +1,56 @@
+{
+  "task": "MASTER_R1_R9_COMPLETION",
+  "status": "MASTER_R1_R9_COMPLETION_COMPLETE \u2014 R1_R9_OPEN \u2014 NO_RUNTIME",
+  "recorded_asia_calcutta": "2026-12-10 23:07:36 IST",
+  "isolate": "D:\\EDUNEXA_TASK129_SOURCE_REPAIR",
+  "branch": "cursor/task129-source-repair-5fa3",
+  "pr": "https://github.com/UP12S3053/SAINI_MASTER_PROJECT/pull/1",
+  "head_before_master_commit": "5a6fd25c6713d01881367c6a7c813169766efad1",
+  "base_commit": "d40a93825f76ab546530d088d838dd0a546e5ea2",
+  "offline_suites": [
+    {
+      "name": "baseline_synthetic_including_master_static_guards",
+      "tests": 209,
+      "result": "OK"
+    },
+    {
+      "name": "subject_wizard_core",
+      "tests": 5,
+      "result": "OK"
+    }
+  ],
+  "counts": {
+    "tests_passed": 214,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "tests_blocked": 10,
+    "inspected_areas": 14,
+    "defect_classes_fixed_this_master": 1,
+    "windll_call_sites_inventoried": 25
+  },
+  "pins": {
+    "library_final": {
+      "sha256": "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+      "result": "FROZEN_MATCH",
+      "media_path": "MISSING"
+    },
+    "d_noncanonical": {
+      "sha256": "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386",
+      "result": "PRESERVED_MATCH"
+    },
+    "audit_candidate": {
+      "sha256": "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+      "result": "MATCH"
+    }
+  },
+  "invariants": {
+    "retain_runtime_refusal": "AFFIRMED",
+    "R1_R9": "OPEN",
+    "Runtime_G1_G2_LIVE": "NOT_AUTHORIZED",
+    "Security_Approval": "NOT_GRANTED",
+    "AUTH_OS_APPLY": "NOT",
+    "WinDLL_native_ModeE_exec": "NOT_PERFORMED",
+    "network": "NOT",
+    "production": "NOT"
+  }
+}

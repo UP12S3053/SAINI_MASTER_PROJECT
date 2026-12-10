@@ -24,3 +24,15 @@ Thumbs.db
 .vscode/
 *~
 *.swp
+
+# TASK129 isolate working dirs
+_TASK129_EVIDENCE/
+_TASK129_IMPORT/
+
+
+# Master completion working evidence (not source)
+_MASTER_R1_R9_EVIDENCE/
+
+# Collective R1-R9 closure working evidence (not source)
+_COLLECTIVE_R1_R9_EVIDENCE/
+

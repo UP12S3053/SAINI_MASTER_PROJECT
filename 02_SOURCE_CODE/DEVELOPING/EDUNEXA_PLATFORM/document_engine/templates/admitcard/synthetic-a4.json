@@ -1,0 +1,7 @@
+{
+  "template_id": "admitcard-synthetic-a4",
+  "document_type": "admit_card",
+  "version": 1,
+  "page": "A4",
+  "photo_required": false
+}

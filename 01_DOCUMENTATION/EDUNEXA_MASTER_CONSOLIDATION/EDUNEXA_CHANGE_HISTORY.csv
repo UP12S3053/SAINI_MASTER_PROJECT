@@ -1,0 +1,2 @@
+change_id,file_id,old_path,new_path,change_type,previous_sha256,new_sha256,timestamp,reason,dependency_review,predicted_impact,actual_impact,test_results,registration_status
+GOV-BASELINE,BASELINE,,,BASELINE,,,2026-12-10T17:25:30+00:00,Initial snapshot of file hashes. This is not feature approval.,direct imports snapshotted,none,baseline written,not run,REGISTERED

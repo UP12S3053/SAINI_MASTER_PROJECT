@@ -1,0 +1,130 @@
+{
+  "count": 25,
+  "hits": [
+    {
+      "path": "02_SOURCE_CODE/CORE/enrollment_engine/path_guard.py",
+      "line": 231,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/CORE/enrollment_engine/teacher_trial.py",
+      "line": 96,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/STUDENT_MASTER/student_master_writer.py",
+      "line": 251,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R23_ENROLLMENT_ENGINE/R23_5_SYMLINK_DATA_INTEGRITY/src/path_guard.py",
+      "line": 231,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R23_ENROLLMENT_ENGINE/R23_5_SYMLINK_DATA_INTEGRITY/src/teacher_trial.py",
+      "line": 96,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/R17B_TEST_BUNDLE/r4_baseline/reference_v5_release/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/R17B_TEST_BUNDLE/r4_baseline/reference_v5_release/safety.py",
+      "line": 202,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/R17B_TEST_BUNDLE/r4_baseline/live_root/option_c_modules/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/R17B_TEST_BUNDLE/r4_baseline/live_root/option_c_modules/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_000I_R13/baseline/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_000I_R13/baseline/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_000I_R13/option_c_modules/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_000I_R13/option_c_modules/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/baseline/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/baseline/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/option_c_modules/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/option_c_modules/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/regression_r14_view/baseline/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/regression_r14_view/baseline/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/regression_r14_view/option_c_modules/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R19/regression_r14_view/option_c_modules/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R22/baseline/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R22/baseline/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R22/option_c_modules/safety.py",
+      "line": 18,
+      "api": "WinDLL"
+    },
+    {
+      "path": "02_SOURCE_CODE/DEVELOPING/R_SERIES_SUBJECT_WIZARD/SAINI_ID_DEV_R22/option_c_modules/safety.py",
+      "line": 155,
+      "api": "WinDLL"
+    }
+  ]
+}

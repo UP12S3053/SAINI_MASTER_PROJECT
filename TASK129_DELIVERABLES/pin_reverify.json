@@ -1,0 +1,23 @@
+[
+    {
+        "name":  "nc",
+        "hash":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386",
+        "expected":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386",
+        "match":  true,
+        "bytes":  2025002
+    },
+    {
+        "name":  "ac",
+        "hash":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "expected":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "match":  true,
+        "bytes":  32167
+    },
+    {
+        "name":  "lib",
+        "hash":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "expected":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "match":  true,
+        "bytes":  2024275
+    }
+]

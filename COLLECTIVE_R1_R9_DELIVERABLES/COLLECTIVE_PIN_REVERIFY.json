@@ -1,0 +1,56 @@
+[
+    {
+        "name":  "lib_docs",
+        "path":  "C:\\Users\\WIN-11 PRO\\AppData\\Local\\Cursor\\AgentStores\\cursor_agent_stores\\bc-389afef3-2fae-49d4-8241-4f847ec667a5\\files\\docs\\EDUNEXA_TRIAL_COMPLETE_AUDIT_PACKAGE_FINAL.zip",
+        "expected":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "hash":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "bytes":  2024275,
+        "match":  true,
+        "status":  "MATCH"
+    },
+    {
+        "name":  "lib_uploads",
+        "path":  "C:\\Users\\WIN-11 PRO\\AppData\\Local\\Cursor\\AgentStores\\cursor_agent_stores\\bc-389afef3-2fae-49d4-8241-4f847ec667a5\\files\\uploads\\EDUNEXA_TRIAL_COMPLETE_AUDIT_PACKAGE_FINAL.zip",
+        "expected":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "hash":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "bytes":  2024275,
+        "match":  true,
+        "status":  "MATCH"
+    },
+    {
+        "name":  "lib_media",
+        "path":  "C:\\Users\\WIN-11 PRO\\AppData\\Local\\Cursor\\AgentStores\\cursor_agent_stores\\bc-389afef3-2fae-49d4-8241-4f847ec667a5\\files\\media\\EDUNEXA_TRIAL_COMPLETE_AUDIT_PACKAGE_FINAL.zip",
+        "expected":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+        "hash":  null,
+        "bytes":  null,
+        "match":  false,
+        "status":  "MISSING"
+    },
+    {
+        "name":  "nc",
+        "path":  "D:\\EDUNEXA_TRIAL_COMPLETE_AUDIT_PACKAGE_FINAL.NONCANONICAL.zip",
+        "expected":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386",
+        "hash":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386",
+        "bytes":  2025002,
+        "match":  true,
+        "status":  "MATCH"
+    },
+    {
+        "name":  "ac_task107",
+        "path":  "C:\\Users\\WIN-11 PRO\\AppData\\Local\\Cursor\\AgentStores\\cursor_agent_stores\\bc-389afef3-2fae-49d4-8241-4f847ec667a5\\files\\docs\\TASK107_INDEPENDENT_AUDIT_PACKAGE\\H_AUDIT_CANDIDATE_DIGEST\\audit_candidate.py",
+        "expected":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "hash":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "bytes":  32167,
+        "match":  true,
+        "status":  "MATCH"
+    },
+    {
+        "name":  "ac_task108",
+        "path":  "C:\\Users\\WIN-11 PRO\\AppData\\Local\\Cursor\\AgentStores\\cursor_agent_stores\\bc-389afef3-2fae-49d4-8241-4f847ec667a5\\files\\docs\\TASK108_INDEPENDENT_AUDIT_PACKAGE\\G_FROZEN_CONTROLS\\audit_candidate.py",
+        "expected":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "hash":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312",
+        "bytes":  32167,
+        "match":  true,
+        "status":  "MATCH"
+    }
+]

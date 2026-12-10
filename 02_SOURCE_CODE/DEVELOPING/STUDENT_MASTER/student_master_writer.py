@@ -16,16 +16,29 @@ release. The handle allows other processes to read it and does not allow
 them to write or delete it. Release deletes that held file object only
 after the request id, owner token, and file index still match. This is not
 protection against a privileged process. A crashed process leaves the lock
-in place. Recovery is explicit, checks the stored record, and is bound to
-the request id. Age and a dead-looking pid never clear a lock.
+in place. Recovery is explicit and requires both the request id and the
+owner token stored in that lock. Age and a dead-looking pid never clear a
+lock. After the holder exits, a local reader can see the token in the file.
 
 Package parts this module cannot prove it preserved are rejected before
 any write. An .xlsx suffix alone is not treated as proof.
+
+Supported workbook features are compared after a reload. Conditional
+formatting, headers, footers, margins, sheet protection, outline grouping,
+defined names, hidden sheets, calculation properties, and the theme and
+document-property parts are in that comparison. A calculation chain,
+sparkline, extension list, macro, drawing, or other part openpyxl does not
+keep is rejected before the original file is changed. Theme and extended
+document properties are compared as bytes. Core-property timestamps are not:
+openpyxl rewrites the modified time when the clock second changes. Stable
+document fields are compared instead. This is not a byte-for-byte OOXML
+guarantee for features outside that supported set.
 """
 from __future__ import annotations
 
 import ctypes
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -73,7 +86,6 @@ _SAFE_ZIP_NAME = re.compile(
     r"|xl/_rels/workbook\.xml\.rels"
     r"|xl/styles\.xml"
     r"|xl/sharedStrings\.xml"
-    r"|xl/calcChain\.xml"
     r"|xl/theme/theme1\.xml"
     r"|xl/worksheets/sheet[1-9][0-9]*\.xml)$"
 )
@@ -82,11 +94,159 @@ _ALLOWED_RELATIONSHIP_SUFFIXES = (
     "/styles",
     "/theme",
     "/sharedStrings",
-    "/calcChain",
     "/officeDocument",
     "/core-properties",
     "/extended-properties",
 )
+_ALLOWED_CONTENT_TYPES = frozenset(
+    {
+        "application/vnd.openxmlformats-package.relationships+xml",
+        "application/xml",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+        "application/vnd.openxmlformats-officedocument.theme+xml",
+        "application/vnd.openxmlformats-package.core-properties+xml",
+        "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+    }
+)
+_SPREADSHEET_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+_OFFICE_REL_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+_XML_NS = "http://www.w3.org/XML/1998/namespace"
+_PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+_CONTENT_TYPES_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
+_CORE_NS = "http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+_DC_NS = "http://purl.org/dc/elements/1.1/"
+_DC_TERMS_NS = "http://purl.org/dc/terms/"
+_XSI_NS = "http://www.w3.org/2001/XMLSchema-instance"
+_EXTENDED_NS = "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"
+_WORKBOOK_TAGS = frozenset(
+    {
+        "workbook",
+        "workbookPr",
+        "workbookProtection",
+        "bookViews",
+        "workbookView",
+        "sheets",
+        "sheet",
+        "definedNames",
+        "definedName",
+        "calcPr",
+    }
+)
+_WORKSHEET_TAGS = frozenset(
+    {
+        "worksheet",
+        "sheetPr",
+        "tabColor",
+        "outlinePr",
+        "pageSetUpPr",
+        "dimension",
+        "sheetViews",
+        "sheetView",
+        "pane",
+        "selection",
+        "sheetFormatPr",
+        "cols",
+        "col",
+        "sheetData",
+        "row",
+        "c",
+        "v",
+        "f",
+        "is",
+        "t",
+        "autoFilter",
+        "mergeCells",
+        "mergeCell",
+        "conditionalFormatting",
+        "cfRule",
+        "formula",
+        "colorScale",
+        "dataBar",
+        "iconSet",
+        "cfvo",
+        "color",
+        "printOptions",
+        "pageMargins",
+        "pageSetup",
+        "headerFooter",
+        "oddHeader",
+        "oddFooter",
+        "evenHeader",
+        "evenFooter",
+        "firstHeader",
+        "firstFooter",
+        "rowBreaks",
+        "colBreaks",
+        "brk",
+        "sheetProtection",
+    }
+)
+_STYLES_TAGS = frozenset(
+    {
+        "styleSheet",
+        "numFmts",
+        "numFmt",
+        "fonts",
+        "font",
+        "b",
+        "i",
+        "u",
+        "strike",
+        "outline",
+        "shadow",
+        "condense",
+        "extend",
+        "sz",
+        "color",
+        "name",
+        "family",
+        "scheme",
+        "charset",
+        "fills",
+        "fill",
+        "patternFill",
+        "gradientFill",
+        "stop",
+        "fgColor",
+        "bgColor",
+        "borders",
+        "border",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "diagonal",
+        "cellStyleXfs",
+        "cellXfs",
+        "xf",
+        "alignment",
+        "protection",
+        "cellStyles",
+        "cellStyle",
+        "dxfs",
+        "dxf",
+        "colors",
+        "indexedColors",
+        "rgbColor",
+        "mruColors",
+        "tableStyles",
+    }
+)
+_SHARED_STRING_TAGS = frozenset({"sst", "si", "t"})
+_PRESERVED_PARTS = (
+    "xl/theme/theme1.xml",
+    "docProps/app.xml",
+)
+_RESERVED_DEFINED_NAMES = frozenset(
+    {
+        "_xlnm.Print_Titles",
+        "_xlnm.Print_Area",
+    }
+)
+_WORKBOOK_PR_ATTRIBUTES = frozenset({"codeName", "date1904"})
 
 _KERNEL32 = ctypes.WinDLL("kernel32", use_last_error=True) if os.name == "nt" else None
 _INVALID_HANDLE = 2**64 - 1
@@ -368,16 +528,25 @@ def release_workbook_lock(workbook_path: str | Path, *, request_id: str) -> bool
     return True
 
 
-def recover_workbook_lock(workbook_path: str | Path, *, request_id: str) -> bool:
-    """Remove a leftover lock when its stored record matches the request id.
+def recover_workbook_lock(
+    workbook_path: str | Path,
+    *,
+    request_id: str,
+    owner_token: str,
+) -> bool:
+    """Remove a leftover lock when the request id and owner token both match.
 
-    The record must contain a complete owner block. Age and process liveness
-    are not consulted. A lock this process still holds is not removed. A
-    mismatched or incomplete record is not removed.
+    The token is the unguessable value stored in the lock record. A request
+    id alone is not accepted. Age and process liveness are not consulted. A
+    lock this process still holds is not removed. After the holding process
+    has exited, a local reader of the lock file can see the token; this does
+    not stop that reader, and it does not stop a privileged process.
     """
     try:
         _validate_request_id(request_id)
     except ValueError:
+        return False
+    if not _owner_token_ok(owner_token):
         return False
     lock_path = workbook_lock_path(workbook_path)
     if _lock_key(lock_path, request_id) in _HELD:
@@ -391,6 +560,8 @@ def recover_workbook_lock(workbook_path: str | Path, *, request_id: str) -> bool
         if not _metadata_complete(payload):
             return False
         if payload.get("request_id") != request_id:
+            return False
+        if not _secret_equal(payload.get("owner_token"), owner_token):
             return False
         _lock_mark_delete(handle)
         return True
@@ -523,7 +694,7 @@ def apply_enrollment(
                         detail=model_reason,
                     ),
                 )
-            before_snapshot = _snapshot(editing)
+            before_snapshot = _capture_snapshot(editing, workbook)
             plan, plan_report = _plan_updates(
                 editing,
                 sheet_name=sheet_name,
@@ -531,6 +702,7 @@ def apply_enrollment(
                 student_unique_id=uid,
                 updates=clean_updates,
                 empty_fields=empty_fields,
+                request_id=request_id,
             )
             if plan is None:
                 return _finish_locked(workbook, request_id, plan_report)
@@ -754,10 +926,11 @@ def _plan_updates(
     student_unique_id: str,
     updates: Mapping[str, str],
     empty_fields: tuple[str, ...],
+    request_id: str,
 ) -> tuple[_Plan | None, WriteReport]:
     if sheet_name not in workbook.sheetnames:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("sheet_missing",),
             detail="sheet_missing",
         )
@@ -765,7 +938,7 @@ def _plan_updates(
     headers = _header_map(sheet)
     if headers is None:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("invalid_headers",),
             detail="invalid_headers",
         )
@@ -773,7 +946,7 @@ def _plan_updates(
     missing.extend(name for name in updates if name not in headers)
     if missing:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("column_missing",),
             rejected_fields=tuple(missing),
             detail="column_missing",
@@ -798,19 +971,19 @@ def _plan_updates(
 
     if len(matches) > 1:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("ambiguous_identity",),
             detail="ambiguous_identity",
         )
     if uid_rows > 1:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("duplicate_uid",),
             detail="duplicate_uid",
         )
     if len(matches) == 0:
         return None, _rejected(
-            request_id="",
+            request_id=request_id,
             conflicts=("identity_not_found",),
             detail="identity_not_found",
         )
@@ -852,7 +1025,7 @@ def _plan_updates(
             skipped=tuple(skipped),
             rejected_empty=empty_fields,
         ),
-        _rejected(request_id="", conflicts=(), detail="plan"),
+        _rejected(request_id=request_id, conflicts=(), detail="plan"),
     )
 
 
@@ -876,22 +1049,94 @@ def _unsupported_package(path: Path) -> str | None:
         names = archive.namelist()
         if "[Content_Types].xml" not in names or "xl/workbook.xml" not in names:
             return "unsupported_package"
+        if "xl/theme/theme1.xml" not in names:
+            return "unsupported_package"
         if not any(name.startswith("xl/worksheets/sheet") for name in names):
             return "unsupported_package"
         for name in names:
             if name.endswith("/") or "\\" in name or ".." in name.split("/"):
                 return "unsupported_package"
+            if name == "xl/calcChain.xml":
+                return "unsupported_calc_chain"
             if _SAFE_ZIP_NAME.match(name) is None:
                 return "unsupported_part"
-        for rel_name in ("_rels/.rels", "xl/_rels/workbook.xml.rels"):
-            if rel_name not in names:
+        reason = _unsupported_content_types(archive.read("[Content_Types].xml"), names)
+        if reason is not None:
+            return reason
+        for name in names:
+            if not name.endswith(".rels"):
                 continue
-            reason = _unsupported_relationships(archive.read(rel_name))
+            reason = _unsupported_relationships(archive.read(name))
             if reason is not None:
                 return reason
-        content_types = archive.read("[Content_Types].xml")
-        if b"vbaProject" in content_types or b"macroEnabled" in content_types:
-            return "unsupported_macro"
+        scans = (
+            ("xl/workbook.xml", _WORKBOOK_TAGS),
+            ("xl/styles.xml", _STYLES_TAGS),
+        )
+        for name, allowed in scans:
+            if name not in names:
+                continue
+            reason = _unsupported_xml(archive.read(name), allowed, name)
+            if reason is not None:
+                return reason
+        for name in names:
+            if name.startswith("xl/worksheets/sheet") and name.endswith(".xml"):
+                reason = _unsupported_xml(archive.read(name), _WORKSHEET_TAGS, name)
+                if reason is not None:
+                    return reason
+            if name == "xl/sharedStrings.xml":
+                reason = _unsupported_xml(archive.read(name), _SHARED_STRING_TAGS, name)
+                if reason is not None:
+                    return reason
+        reason = _unsupported_document_properties(archive, names)
+        if reason is not None:
+            return reason
+    return None
+
+
+def _unsupported_content_types(payload: bytes, names: list[str]) -> str | None:
+    try:
+        root = ElementTree.fromstring(payload)
+    except ElementTree.ParseError:
+        return "unsupported_package"
+    present = set(names)
+    for element in root.iter():
+        namespace, local = _split_tag(element.tag)
+        if namespace not in {_CONTENT_TYPES_NS, ""}:
+            return "unsupported_namespace"
+        if local == "Types":
+            continue
+        if local == "Default":
+            extension = element.attrib.get("Extension", "")
+            content_type = element.attrib.get("ContentType", "")
+            if extension not in {"rels", "xml"}:
+                return "unsupported_content_type"
+            if content_type not in _ALLOWED_CONTENT_TYPES:
+                return _content_type_reason(content_type)
+            continue
+        if local != "Override":
+            return "unsupported_content_type"
+        content_type = element.attrib.get("ContentType", "")
+        part_name = element.attrib.get("PartName", "")
+        if not part_name.startswith("/"):
+            return "unsupported_package"
+        zip_name = part_name[1:]
+        if zip_name not in present or _SAFE_ZIP_NAME.match(zip_name) is None:
+            return "unsupported_package"
+        reason = _content_type_reason(content_type)
+        if reason is not None:
+            return reason
+    return None
+
+
+def _content_type_reason(content_type: str) -> str | None:
+    lowered = content_type.lower()
+    if "calcchain" in lowered:
+        return "unsupported_calc_chain"
+    if "vbaproject" in lowered or "macroenabled" in lowered or "activex" in lowered:
+        return "unsupported_macro"
+    if content_type not in _ALLOWED_CONTENT_TYPES:
+        return "unsupported_content_type"
     return None
 
 
@@ -901,20 +1146,203 @@ def _unsupported_relationships(payload: bytes) -> str | None:
     except ElementTree.ParseError:
         return "unsupported_package"
     for element in root.iter():
-        if not str(element.tag).endswith("Relationship"):
+        namespace, local = _split_tag(element.tag)
+        if local == "Relationships":
+            if namespace not in {_PACKAGE_REL_NS, ""}:
+                return "unsupported_namespace"
             continue
-        if element.attrib.get("TargetMode") == "External":
+        if local != "Relationship":
+            return "unsupported_relationship"
+        if namespace not in {_PACKAGE_REL_NS, ""}:
+            return "unsupported_namespace"
+        target = element.attrib.get("Target", "")
+        target_mode = element.attrib.get("TargetMode")
+        internal = target[1:] if target.startswith("/") else target
+        if (
+            target_mode == "External"
+            or "://" in target
+            or target.startswith("\\\\")
+            or ":" in internal
+        ):
             return "unsupported_external_link"
+        if "\\" in internal or ".." in internal.split("/"):
+            return "unsupported_package"
         rel_type = element.attrib.get("Type", "")
+        if rel_type.endswith("/calcChain"):
+            return "unsupported_calc_chain"
         if not any(rel_type.endswith(suffix) for suffix in _ALLOWED_RELATIONSHIP_SUFFIXES):
             return "unsupported_relationship"
     return None
 
 
+def _unsupported_xml(payload: bytes, allowed: frozenset[str], part_name: str) -> str | None:
+    try:
+        root = ElementTree.fromstring(payload)
+    except ElementTree.ParseError:
+        return "unsupported_package"
+    reasons: list[str] = []
+    for element in root.iter():
+        namespace, local = _split_tag(element.tag)
+        reason = _xml_feature_reason(namespace, local, element, part_name, allowed)
+        if reason is not None:
+            reasons.append(reason)
+        for key in element.attrib:
+            attribute_namespace, _attribute = _split_tag(key)
+            if attribute_namespace and attribute_namespace not in {
+                _SPREADSHEET_NS,
+                _OFFICE_REL_NS,
+                _XML_NS,
+            }:
+                reasons.append("unsupported_namespace")
+    if any(reason == "unsupported_sparkline" for reason in reasons):
+        return "unsupported_sparkline"
+    if reasons:
+        return reasons[0]
+    return None
+
+
+def _xml_feature_reason(
+    namespace: str,
+    local: str,
+    element: ElementTree.Element,
+    part_name: str,
+    allowed: frozenset[str],
+) -> str | None:
+    if namespace and namespace not in {_SPREADSHEET_NS, _XML_NS}:
+        if "sparkline" in local.lower():
+            return "unsupported_sparkline"
+        return "unsupported_namespace"
+    if "sparkline" in local.lower():
+        return "unsupported_sparkline"
+    if local in {"extLst", "ext", "AlternateContent", "Choice", "Fallback"}:
+        return "unsupported_extension"
+    if local in {"oleObject", "oleObjects", "control", "controls"}:
+        return "unsupported_embedded_object"
+    if local in {"drawing", "legacyDrawing", "legacyDrawingHF", "picture"}:
+        return "unsupported_drawing"
+    if local in {"tableParts", "tablePart", "table"}:
+        return "unsupported_table"
+    if local in {"hyperlink", "hyperlinks"}:
+        return "unsupported_hyperlink"
+    if local in {"dataValidations", "dataValidation"}:
+        return "unsupported_validation"
+    if local in {"ignoredErrors", "ignoredError"}:
+        return "unsupported_ignored_error"
+    if local in {"phoneticPr", "rPh"}:
+        return "unsupported_phonetic"
+    if local in {"customSheetViews", "customSheetView", "customWorkbookViews", "customWorkbookView"}:
+        return "unsupported_custom_view"
+    if local in {"pivotCaches", "pivotCache"}:
+        return "unsupported_pivot"
+    if local in {"externalReferences", "externalReference"}:
+        return "unsupported_external_link"
+    if local in {"commentList", "comment", "comments"}:
+        return "unsupported_comment"
+    if local in {"scenarios", "scenario"}:
+        return "unsupported_scenario"
+    if local in {"smartTags", "smartTagPr", "smartTagTypes", "smartTagType"}:
+        return "unsupported_smart_tag"
+    if local in {"fileVersion", "fileSharing", "functionGroups", "webPublishing", "oleSize"}:
+        return "unsupported_workbook_property:" + local
+    if local == "r":
+        return "unsupported_rich_text"
+    if local == "definedName":
+        defined_name = element.attrib.get("name", "")
+        for key in element.attrib:
+            plain = key.split("}")[-1]
+            if plain == "name":
+                continue
+            if plain == "localSheetId" and defined_name in _RESERVED_DEFINED_NAMES:
+                continue
+            return "unsupported_defined_name:" + plain
+    if local == "workbookPr":
+        for key in element.attrib:
+            plain = key.split("}")[-1]
+            if plain not in _WORKBOOK_PR_ATTRIBUTES:
+                return "unsupported_workbook_property:" + plain
+    if local == "tableStyles":
+        count = element.attrib.get("count")
+        if list(element) or (count not in {None, "0"}):
+            return "unsupported_table"
+    if local == "autoFilter" and list(element):
+        return "unsupported_autofilter"
+    if local not in allowed:
+        return "unsupported_feature:" + part_name + ":" + local
+    return None
+
+
+def _unsupported_document_properties(archive: zipfile.ZipFile, names: list[str]) -> str | None:
+    if "docProps/core.xml" in names:
+        try:
+            root = ElementTree.fromstring(archive.read("docProps/core.xml"))
+        except ElementTree.ParseError:
+            return "unsupported_package"
+        for element in root.iter():
+            namespace, local = _split_tag(element.tag)
+            if local == "coreProperties":
+                if namespace not in {_CORE_NS, ""}:
+                    return "unsupported_namespace"
+                continue
+            if namespace == _XSI_NS:
+                continue
+            if namespace not in {_CORE_NS, _DC_NS, _DC_TERMS_NS, ""}:
+                return "unsupported_document_property:" + local
+            if local not in {
+                "creator",
+                "title",
+                "subject",
+                "description",
+                "keywords",
+                "category",
+                "language",
+                "identifier",
+                "created",
+                "modified",
+                "lastModifiedBy",
+                "revision",
+                "version",
+                "contentStatus",
+                "lastPrinted",
+            }:
+                return "unsupported_document_property:" + local
+    if "docProps/app.xml" in names:
+        try:
+            root = ElementTree.fromstring(archive.read("docProps/app.xml"))
+        except ElementTree.ParseError:
+            return "unsupported_package"
+        for element in list(root):
+            namespace, local = _split_tag(element.tag)
+            if namespace not in {_EXTENDED_NS, ""}:
+                return "unsupported_namespace"
+            if local not in {"Application", "AppVersion"}:
+                return "unsupported_document_property:" + local
+    return None
+
+
+def _split_tag(tag: str) -> tuple[str, str]:
+    if tag.startswith("{"):
+        namespace, local = tag[1:].split("}", 1)
+        return namespace, local
+    return "", tag
+
+
 def _unsupported_model(workbook: Workbook) -> str | None:
     if getattr(workbook, "vba_archive", None) is not None:
         return "unsupported_macro"
+    if list(getattr(workbook, "_pivots", []) or []):
+        return "unsupported_pivot"
+    if list(getattr(workbook, "_external_links", []) or []):
+        return "unsupported_external_link"
+    for item in workbook.defined_names.values():
+        if item.vbProcedure or item.xlm:
+            return "unsupported_macro"
+        if item.hidden or (
+            item.localSheetId is not None and item.name not in _RESERVED_DEFINED_NAMES
+        ):
+            return "unsupported_defined_name"
     for sheet in workbook.worksheets:
+        if type(sheet).__name__ != "Worksheet":
+            return "unsupported_chart"
         if getattr(sheet, "_charts", None):
             return "unsupported_chart"
         if getattr(sheet, "_images", None):
@@ -928,7 +1356,48 @@ def _unsupported_model(workbook: Workbook) -> str | None:
             return "unsupported_validation"
         if getattr(sheet, "legacy_drawing", None):
             return "unsupported_drawing"
+        rules = getattr(sheet.conditional_formatting, "_cf_rules", {})
+        for rule_list in rules.values():
+            for rule in rule_list:
+                if rule.type not in {
+                    "cellIs",
+                    "expression",
+                    "colorScale",
+                    "dataBar",
+                    "iconSet",
+                    "containsText",
+                    "notContainsText",
+                    "beginsWith",
+                    "endsWith",
+                    "containsBlanks",
+                    "notContainsBlanks",
+                    "containsErrors",
+                    "notContainsErrors",
+                    "top10",
+                    "aboveAverage",
+                    "duplicateValues",
+                    "uniqueValues",
+                    "timePeriod",
+                }:
+                    return "unsupported_conditional_formatting"
     return None
+
+
+def _capture_snapshot(workbook: Workbook, path: Path) -> tuple[object, ...]:
+    return _snapshot(workbook) + (_stable_part_hashes(path),)
+
+
+def _stable_part_hashes(path: Path) -> tuple[tuple[str, str | None], ...]:
+    with zipfile.ZipFile(path) as archive:
+        present = set(archive.namelist())
+        hashes: list[tuple[str, str | None]] = []
+        for name in _PRESERVED_PARTS:
+            if name not in present:
+                hashes.append((name, None))
+                continue
+            digest = hashlib.sha256(archive.read(name)).hexdigest()
+            hashes.append((name, digest))
+    return tuple(hashes)
 
 
 def _snapshot(workbook: Workbook) -> tuple[object, ...]:
@@ -942,16 +1411,34 @@ def _snapshot(workbook: Workbook) -> tuple[object, ...]:
         )
         rows = tuple(
             sorted(
-                (index, dimension.height, dimension.hidden)
+                (
+                    index,
+                    dimension.height,
+                    dimension.hidden,
+                    dimension.outline_level,
+                    dimension.collapsed,
+                )
                 for index, dimension in sheet.row_dimensions.items()
-                if dimension.height is not None or dimension.hidden
+                if dimension.height is not None
+                or dimension.hidden
+                or dimension.outline_level not in (None, 0)
+                or dimension.collapsed
             )
         )
         columns = tuple(
             sorted(
-                (letter, dimension.width, dimension.hidden)
+                (
+                    letter,
+                    dimension.width,
+                    dimension.hidden,
+                    dimension.outline_level,
+                    dimension.collapsed,
+                )
                 for letter, dimension in sheet.column_dimensions.items()
-                if dimension.width is not None or dimension.hidden
+                if dimension.width is not None
+                or dimension.hidden
+                or dimension.outline_level not in (None, 0)
+                or dimension.collapsed
             )
         )
         merges = tuple(sorted(str(item) for item in sheet.merged_cells.ranges))
@@ -963,10 +1450,15 @@ def _snapshot(workbook: Workbook) -> tuple[object, ...]:
                 sheet.auto_filter.ref,
                 sheet.sheet_format.defaultRowHeight,
                 sheet.sheet_format.defaultColWidth,
-                sheet.sheet_view.showGridLines,
-                sheet.sheet_view.zoomScale,
-                sheet.page_setup.orientation,
-                sheet.page_setup.fitToPage,
+                _sheet_view_key(sheet),
+                _page_setup_key(sheet),
+                _page_margins_key(sheet),
+                _header_footer_key(sheet),
+                _sheet_protection_key(sheet),
+                _outline_key(sheet),
+                _print_key(sheet),
+                _page_breaks_key(sheet),
+                _conditional_formatting_key(sheet),
                 merges,
                 rows,
                 columns,
@@ -975,11 +1467,339 @@ def _snapshot(workbook: Workbook) -> tuple[object, ...]:
         )
     names = tuple(
         sorted(
-            (item.name, item.attr_text)
+            (
+                item.name,
+                item.attr_text,
+                item.comment,
+                item.localSheetId,
+                item.hidden,
+                item.function,
+                item.functionGroupId,
+                item.description,
+            )
             for item in workbook.defined_names.values()
         )
     )
-    return (tuple(sheets), names)
+    return (
+        tuple(sheets),
+        names,
+        _calculation_key(workbook),
+        _document_properties_key(workbook),
+        _workbook_protection_key(workbook),
+        _workbook_views_key(workbook),
+    )
+
+
+def _sheet_view_key(sheet) -> tuple[object, ...]:
+    view = sheet.sheet_view
+    pane = view.pane
+    pane_key = None
+    if pane is not None:
+        pane_key = (pane.xSplit, pane.ySplit, pane.topLeftCell, pane.activePane, pane.state)
+    selections = tuple(
+        (item.pane, item.activeCell, item.activeCellId, None if item.sqref is None else str(item.sqref))
+        for item in view.selection
+    )
+    return (
+        view.showGridLines,
+        view.zoomScale,
+        view.view,
+        view.showRowColHeaders,
+        view.zoomScaleNormal,
+        view.workbookViewId,
+        selections,
+        pane_key,
+    )
+
+
+def _page_setup_key(sheet) -> tuple[object, ...]:
+    setup = sheet.page_setup
+    page = sheet.sheet_properties.pageSetUpPr
+    return (
+        setup.orientation,
+        setup.paperSize,
+        setup.scale,
+        setup.fitToWidth,
+        setup.fitToHeight,
+        setup.pageOrder,
+        setup.firstPageNumber,
+        setup.useFirstPageNumber,
+        setup.blackAndWhite,
+        setup.draft,
+        setup.cellComments,
+        setup.usePrinterDefaults,
+        setup.horizontalDpi,
+        setup.verticalDpi,
+        setup.copies,
+        setup.paperHeight,
+        setup.paperWidth,
+        setup.errors,
+        None if page is None else (page.fitToPage, page.autoPageBreaks),
+    )
+
+
+def _page_margins_key(sheet) -> tuple[object, ...]:
+    margins = sheet.page_margins
+    return (
+        margins.left,
+        margins.right,
+        margins.top,
+        margins.bottom,
+        margins.header,
+        margins.footer,
+    )
+
+
+def _header_text(item) -> tuple[object, object, object]:
+    return (item.left.text, item.center.text, item.right.text)
+
+
+def _header_footer_key(sheet) -> tuple[object, ...]:
+    header = sheet.HeaderFooter
+    return (
+        header.differentOddEven,
+        header.differentFirst,
+        header.scaleWithDoc,
+        header.alignWithMargins,
+        _header_text(sheet.oddHeader),
+        _header_text(sheet.oddFooter),
+        _header_text(sheet.evenHeader),
+        _header_text(sheet.evenFooter),
+        _header_text(sheet.firstHeader),
+        _header_text(sheet.firstFooter),
+    )
+
+
+def _sheet_protection_key(sheet) -> tuple[object, ...]:
+    protection = sheet.protection
+    return (
+        protection.sheet,
+        protection.objects,
+        protection.scenarios,
+        protection.formatCells,
+        protection.formatColumns,
+        protection.formatRows,
+        protection.insertColumns,
+        protection.insertRows,
+        protection.insertHyperlinks,
+        protection.deleteColumns,
+        protection.deleteRows,
+        protection.selectLockedCells,
+        protection.selectUnlockedCells,
+        protection.sort,
+        protection.autoFilter,
+        protection.pivotTables,
+        protection.password,
+        protection.algorithmName,
+        protection.saltValue,
+        protection.spinCount,
+        protection.hashValue,
+    )
+
+
+def _outline_key(sheet) -> tuple[object, ...]:
+    sheet_format = sheet.sheet_format
+    outline = sheet.sheet_properties.outlinePr
+    tab = sheet.sheet_properties.tabColor
+    return (
+        sheet_format.outlineLevelRow,
+        sheet_format.outlineLevelCol,
+        None
+        if outline is None
+        else (outline.summaryBelow, outline.summaryRight, outline.applyStyles),
+        _color_key(tab),
+    )
+
+
+def _print_key(sheet) -> tuple[object, ...]:
+    options = sheet.print_options
+    return (
+        options.horizontalCentered,
+        options.verticalCentered,
+        options.headings,
+        options.gridLines,
+        options.gridLinesSet,
+        sheet.print_title_rows,
+        sheet.print_title_cols,
+    )
+
+
+def _page_breaks_key(sheet) -> tuple[object, ...]:
+    return (_break_key(sheet.row_breaks), _break_key(sheet.col_breaks))
+
+
+def _break_key(container) -> tuple[tuple[object, ...], ...]:
+    breaks = getattr(container, "brk", None) or ()
+    return tuple(sorted((item.id, item.min, item.max, item.man) for item in breaks))
+
+
+def _conditional_formatting_key(sheet) -> tuple[object, ...]:
+    rules = getattr(sheet.conditional_formatting, "_cf_rules", {})
+    recorded = []
+    for cf_range, rule_list in rules.items():
+        for rule in rule_list:
+            recorded.append(
+                (
+                    str(cf_range.sqref),
+                    rule.type,
+                    rule.operator,
+                    tuple(rule.formula) if rule.formula else (),
+                    rule.priority,
+                    rule.stopIfTrue,
+                    rule.aboveAverage,
+                    rule.percent,
+                    rule.bottom,
+                    rule.text,
+                    rule.timePeriod,
+                    rule.rank,
+                    rule.stdDev,
+                    rule.equalAverage,
+                    _dxf_key(rule.dxf),
+                    _color_scale_key(rule.colorScale),
+                    _data_bar_key(rule.dataBar),
+                    _icon_set_key(rule.iconSet),
+                )
+            )
+    return tuple(sorted(recorded, key=repr))
+
+
+def _dxf_key(dxf) -> tuple[object, ...] | None:
+    if dxf is None:
+        return None
+    font = dxf.font
+    fill = dxf.fill
+    alignment = dxf.alignment
+    border = dxf.border
+    protection = dxf.protection
+    number_format = None if dxf.numFmt is None else dxf.numFmt.formatCode
+    return (
+        None
+        if font is None
+        else (font.name, font.sz, font.bold, font.italic, font.underline, _color_key(font.color)),
+        None if fill is None else (fill.patternType, _color_key(fill.fgColor), _color_key(fill.bgColor)),
+        None
+        if alignment is None
+        else (alignment.horizontal, alignment.vertical, alignment.wrap_text),
+        None
+        if border is None
+        else (
+            _side_key(border.left),
+            _side_key(border.right),
+            _side_key(border.top),
+            _side_key(border.bottom),
+        ),
+        None if protection is None else (protection.locked, protection.hidden),
+        number_format,
+    )
+
+
+def _color_scale_key(scale) -> tuple[object, ...] | None:
+    if scale is None:
+        return None
+    return (
+        tuple((item.type, item.val, item.gte) for item in scale.cfvo),
+        tuple(_color_key(item) for item in scale.color),
+    )
+
+
+def _data_bar_key(data_bar) -> tuple[object, ...] | None:
+    if data_bar is None:
+        return None
+    return (
+        tuple((item.type, item.val, item.gte) for item in data_bar.cfvo),
+        _color_key(data_bar.color),
+        data_bar.minLength,
+        data_bar.maxLength,
+        data_bar.showValue,
+    )
+
+
+def _icon_set_key(icon_set) -> tuple[object, ...] | None:
+    if icon_set is None:
+        return None
+    return (
+        icon_set.iconSet,
+        icon_set.showValue,
+        icon_set.percent,
+        icon_set.reverse,
+        tuple((item.type, item.val, item.gte) for item in icon_set.cfvo),
+    )
+
+
+def _calculation_key(workbook: Workbook) -> tuple[object, ...]:
+    calculation = workbook.calculation
+    return (
+        calculation.calcId,
+        calculation.calcMode,
+        calculation.fullCalcOnLoad,
+        calculation.refMode,
+        calculation.iterate,
+        calculation.iterateCount,
+        calculation.iterateDelta,
+        calculation.fullPrecision,
+        calculation.calcCompleted,
+        calculation.calcOnSave,
+        calculation.concurrentCalc,
+        calculation.concurrentManualCount,
+        calculation.forceFullCalc,
+    )
+
+
+def _document_properties_key(workbook: Workbook) -> tuple[object, ...]:
+    properties = workbook.properties
+    return (
+        properties.title,
+        properties.subject,
+        properties.creator,
+        properties.description,
+        properties.keywords,
+        properties.category,
+        properties.language,
+        properties.identifier,
+        properties.contentStatus,
+        properties.revision,
+        properties.version,
+    )
+
+
+def _workbook_protection_key(workbook: Workbook) -> tuple[object, ...]:
+    security = workbook.security
+    return (
+        security.lockStructure,
+        security.lockWindows,
+        security.lockRevision,
+        security.workbookPassword,
+        security.revisionsPassword,
+        security.workbookAlgorithmName,
+        security.workbookHashValue,
+        security.workbookSaltValue,
+        security.workbookSpinCount,
+        security.revisionsAlgorithmName,
+        security.revisionsHashValue,
+        security.revisionsSaltValue,
+        security.revisionsSpinCount,
+    )
+
+
+def _workbook_views_key(workbook: Workbook) -> tuple[object, ...]:
+    return tuple(
+        (
+            view.visibility,
+            view.minimized,
+            view.showHorizontalScroll,
+            view.showVerticalScroll,
+            view.showSheetTabs,
+            view.xWindow,
+            view.yWindow,
+            view.windowWidth,
+            view.windowHeight,
+            view.tabRatio,
+            view.firstSheet,
+            view.activeTab,
+            view.autoFilterDateGrouping,
+        )
+        for view in workbook.views
+    )
 
 
 def _cell_record(sheet, cell) -> tuple[object, ...]:
@@ -1032,8 +1852,19 @@ def _side_key(side) -> tuple[object, ...]:
 
 
 def _snapshot_difference(before: tuple[object, ...], after: tuple[object, ...], allowed: Mapping[tuple[str, str], _ExpectedFill]) -> str | None:
-    if before[1] != after[1]:
-        return "defined_names"
+    labels = (
+        "defined_names",
+        "calculation",
+        "document_properties",
+        "workbook_protection",
+        "workbook_views",
+        "preserved_parts",
+    )
+    if len(before) != len(after) or len(before) != len(labels) + 1:
+        return "workbook_structure"
+    for label, left, right in zip(labels, before[1:], after[1:]):
+        if left != right:
+            return label
     before_sheets = before[0]
     after_sheets = after[0]
     if not isinstance(before_sheets, tuple) or not isinstance(after_sheets, tuple):
@@ -1097,7 +1928,7 @@ def _verify_saved_workbook(
     except Exception:
         return None, None, "reopen_failed"
     try:
-        snapshot = _snapshot(workbook)
+        snapshot = _capture_snapshot(workbook, path)
     except Exception:
         return fingerprint, None, "snapshot_failed"
     finally:
@@ -1358,7 +2189,7 @@ def _record_owned_by(payload: object, request_id: str, owner_token: str) -> bool
     return (
         payload.get("schema") == LOCK_SCHEMA
         and payload.get("request_id") == request_id
-        and payload.get("owner_token") == owner_token
+        and _secret_equal(payload.get("owner_token"), owner_token)
     )
 
 
@@ -1386,6 +2217,22 @@ def _metadata_complete(payload: object) -> bool:
         and isinstance(started, str)
         and bool(started)
         and type(payload.get("started_ns")) is int
+    )
+
+
+def _secret_equal(expected: object, presented: object) -> bool:
+    if not isinstance(expected, str) or not isinstance(presented, str):
+        return False
+    if not expected or len(expected) != len(presented):
+        return False
+    return hmac.compare_digest(expected, presented)
+
+
+def _owner_token_ok(owner_token: object) -> bool:
+    return (
+        isinstance(owner_token, str)
+        and len(owner_token) == _OWNER_TOKEN_LENGTH
+        and all(char in "0123456789abcdef" for char in owner_token)
     )
 
 
