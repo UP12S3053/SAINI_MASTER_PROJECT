@@ -24,3 +24,8 @@ Thumbs.db
 .vscode/
 *~
 *.swp
+
+# TASK129 isolate working dirs
+_TASK129_EVIDENCE/
+_TASK129_IMPORT/
+

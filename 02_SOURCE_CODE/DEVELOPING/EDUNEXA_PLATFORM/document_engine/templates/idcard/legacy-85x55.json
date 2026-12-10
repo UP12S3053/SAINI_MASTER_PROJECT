@@ -1,0 +1,18 @@
+{
+  "template_id": "idcard-legacy-85x55",
+  "document_type": "id_card",
+  "version": 1,
+  "width_mm": 85.0,
+  "height_mm": 55.0,
+  "dpi": 300,
+  "photo_required": true,
+  "sheet": {
+    "page": "A4",
+    "columns": 2,
+    "rows": 5,
+    "margin_x_mm": 16.0,
+    "margin_y_mm": 7.0,
+    "gap_x_mm": 8.0,
+    "gap_y_mm": 2.0
+  }
+}

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -18,6 +19,10 @@ import zipfile
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
+from openpyxl.formatting.rule import CellIsRule
+from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.worksheet.page import PageMargins
+from openpyxl.worksheet.pagebreak import Break
 
 MODULE_DIR = (
     Path(__file__).resolve().parents[2]
@@ -36,6 +41,7 @@ real_verify = writer._verify_saved_workbook
 real_open = writer._lock_open_exclusive
 real_write = writer._lock_write_record
 real_fsync = writer._lock_fsync
+real_save = writer._save_workbook
 
 HEADERS = (
     "school_code",
@@ -400,7 +406,20 @@ class StudentMasterWriterTests(unittest.TestCase):
         report = self._enroll(path, request_id="after-crash")
         self.assertEqual(report.conflicts, ("lock_held",))
         self.assertEqual(writer.workbook_fingerprint(path), before)
-        self.assertFalse(writer.recover_workbook_lock(path, request_id="wrong-request"))
+        self.assertFalse(
+            writer.recover_workbook_lock(
+                path,
+                request_id="wrong-request",
+                owner_token=str(payload["owner_token"]),
+            )
+        )
+        self.assertFalse(
+            writer.recover_workbook_lock(
+                path,
+                request_id="crashed-request",
+                owner_token="ab" * 16,
+            )
+        )
         self.assertTrue(lock_path.exists())
         self.assertEqual(
             json.loads(lock_path.read_text(encoding="utf-8"))["request_id"],
@@ -447,6 +466,8 @@ class StudentMasterWriterTests(unittest.TestCase):
         before = path.read_bytes()
         report = self._enroll(path, student_unique_id="1002")
         self.assertEqual(report.conflicts, ("identity_not_found",))
+        self.assertEqual(report.request_id, "req-a1")
+        self.assertEqual(report.save_count, 0)
         self.assertEqual(path.read_bytes(), before)
         book = load_workbook(path, data_only=False)
         try:
@@ -758,7 +779,13 @@ class StudentMasterWriterTests(unittest.TestCase):
             payload = writer.held_lock_record(path, request_id="owner-a")
             self.assertIsNotNone(payload)
             self.assertEqual(payload["request_id"], "owner-a")
-            self.assertFalse(writer.recover_workbook_lock(path, request_id="owner-a"))
+            self.assertFalse(
+                writer.recover_workbook_lock(
+                    path,
+                    request_id="owner-a",
+                    owner_token=str(payload["owner_token"]),
+                )
+            )
             self.assertTrue(lock_path.exists())
         finally:
             self.assertTrue(writer.release_workbook_lock(path, request_id="owner-a"))
@@ -768,20 +795,45 @@ class StudentMasterWriterTests(unittest.TestCase):
         path = self._new_workbook([("SCH1", "1001", "Anita", None)])
         lock_path = writer.workbook_lock_path(path)
         lock_path.write_text('{"request_id":"dead-1"}', encoding="utf-8")
-        self.assertFalse(writer.recover_workbook_lock(path, request_id="dead-1"))
+        self.assertFalse(
+            writer.recover_workbook_lock(
+                path,
+                request_id="dead-1",
+                owner_token="ab" * 16,
+            )
+        )
         self.assertTrue(lock_path.exists())
         lock_path.write_text(
             json.dumps(self._owned_lock_record("dead-1"), sort_keys=True),
             encoding="utf-8",
         )
-        self.assertFalse(writer.recover_workbook_lock(path, request_id="other-id"))
+        self.assertFalse(
+            writer.recover_workbook_lock(
+                path,
+                request_id="other-id",
+                owner_token="ab" * 16,
+            )
+        )
+        self.assertFalse(
+            writer.recover_workbook_lock(
+                path,
+                request_id="dead-1",
+                owner_token="cd" * 16,
+            )
+        )
         self.assertEqual(
             json.loads(lock_path.read_text(encoding="utf-8"))["request_id"],
             "dead-1",
         )
         self.assertFalse(writer.release_workbook_lock(path, request_id="dead-1"))
         self.assertTrue(lock_path.exists())
-        self.assertTrue(writer.recover_workbook_lock(path, request_id="dead-1"))
+        self.assertTrue(
+            writer.recover_workbook_lock(
+                path,
+                request_id="dead-1",
+                owner_token="ab" * 16,
+            )
+        )
         self.assertFalse(lock_path.exists())
 
     def test_stale_lock_is_not_removed_automatically(self) -> None:
@@ -798,6 +850,375 @@ class StudentMasterWriterTests(unittest.TestCase):
         stored = json.loads(lock_path.read_text(encoding="utf-8"))
         self.assertEqual(stored["request_id"], "stale-owner")
         self.assertEqual(stored["pid"], 1)
+
+    def _save_book(self, path: Path, book: Workbook) -> None:
+        book.save(path)
+        book.close()
+
+    def _replace_zip(self, path: Path, mutator) -> None:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(path) as source, zipfile.ZipFile(buffer, "w") as target:
+            for info in source.infolist():
+                payload = mutator(info.filename, source.read(info.filename))
+                if payload is None:
+                    continue
+                target.writestr(info.filename, payload)
+        path.write_bytes(buffer.getvalue())
+
+    def _assert_feature_rejected(self, path: Path, request_id: str, detail: str) -> None:
+        before = path.read_bytes()
+        report = self._enroll(path, request_id=request_id)
+        self.assertEqual(report.status, "rejected", report.detail)
+        self.assertEqual(report.conflicts, ("unsupported_workbook",))
+        self.assertIn(detail, report.detail)
+        self.assertEqual(report.save_count, 0)
+        self.assertIsNone(report.backup_path)
+        self.assertEqual(path.read_bytes(), before)
+        self.assertFalse(writer.workbook_lock_path(path).exists())
+        self.assertFalse((self.directory / "backups").exists())
+
+    def test_preserves_conditional_formatting(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book["Students"].conditional_formatting.add(
+            "D2:D10",
+            CellIsRule(operator="equal", formula=['"X"'], stopIfTrue=True),
+        )
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            rules = list(book["Students"].conditional_formatting._cf_rules.values())
+            self.assertEqual(len(rules), 1)
+            self.assertEqual(rules[0][0].type, "cellIs")
+            self.assertEqual(rules[0][0].operator, "equal")
+            self.assertEqual(tuple(rules[0][0].formula), ('"X"',))
+            self.assertTrue(rules[0][0].stopIfTrue)
+            self.assertEqual(book["Students"]["D2"].value, "Ramesh")
+        finally:
+            book.close()
+
+    def test_preserves_header_and_footer(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        sheet = book["Students"]
+        sheet.oddHeader.left.text = "SYNTHETIC"
+        sheet.oddFooter.center.text = "FOOT"
+        sheet.HeaderFooter.differentOddEven = True
+        sheet.evenHeader.right.text = "EVEN"
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            sheet = book["Students"]
+            self.assertEqual(sheet.oddHeader.left.text, "SYNTHETIC")
+            self.assertEqual(sheet.oddFooter.center.text, "FOOT")
+            self.assertTrue(sheet.HeaderFooter.differentOddEven)
+            self.assertEqual(sheet.evenHeader.right.text, "EVEN")
+        finally:
+            book.close()
+
+    def test_preserves_page_margins(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book["Students"].page_margins = PageMargins(
+            left=0.4,
+            right=0.5,
+            top=0.6,
+            bottom=0.7,
+            header=0.2,
+            footer=0.3,
+        )
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            margins = book["Students"].page_margins
+            self.assertEqual(
+                (margins.left, margins.right, margins.top, margins.bottom, margins.header, margins.footer),
+                (0.4, 0.5, 0.6, 0.7, 0.2, 0.3),
+            )
+        finally:
+            book.close()
+
+    def test_preserves_sheet_protection(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book["Students"].protection.enable()
+        book["Students"].protection.password = "synthetic"
+        self._save_book(path, book)
+        book = load_workbook(path)
+        try:
+            before = book["Students"].protection.password
+            self.assertTrue(book["Students"].protection.sheet)
+            self.assertIsNotNone(before)
+        finally:
+            book.close()
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            self.assertTrue(book["Students"].protection.sheet)
+            self.assertEqual(book["Students"].protection.password, before)
+        finally:
+            book.close()
+
+    def test_preserves_outline_grouping(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        sheet = book["Students"]
+        sheet.row_dimensions[3].outline_level = 2
+        sheet.column_dimensions["D"].outline_level = 1
+        sheet.sheet_properties.outlinePr.summaryBelow = False
+        sheet.sheet_format.outlineLevelRow = 2
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            sheet = book["Students"]
+            self.assertEqual(sheet.row_dimensions[3].outline_level, 2)
+            self.assertEqual(sheet.column_dimensions["D"].outline_level, 1)
+            self.assertFalse(sheet.sheet_properties.outlinePr.summaryBelow)
+            self.assertEqual(sheet.sheet_format.outlineLevelRow, 2)
+        finally:
+            book.close()
+
+    def test_preserves_calculation_properties(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book.calculation.calcMode = "manual"
+        book.calculation.fullCalcOnLoad = True
+        book.calculation.calcId = 191029
+        book.properties.title = "Synthetic master"
+        book.properties.creator = "EDUNEXA"
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            self.assertEqual(book.calculation.calcMode, "manual")
+            self.assertTrue(book.calculation.fullCalcOnLoad)
+            self.assertEqual(book.calculation.calcId, 191029)
+            self.assertEqual(book.properties.title, "Synthetic master")
+            self.assertEqual(book.properties.creator, "EDUNEXA")
+        finally:
+            book.close()
+
+    def test_preserves_hidden_and_very_hidden_sheets(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        hidden = book.create_sheet("Hidden")
+        hidden.sheet_state = "hidden"
+        hidden["A1"] = "keep-hidden"
+        very = book.create_sheet("Very")
+        very.sheet_state = "veryHidden"
+        very["B2"] = 0
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            self.assertEqual(book.sheetnames, ["Students", "Hidden", "Very"])
+            self.assertEqual(book["Hidden"].sheet_state, "hidden")
+            self.assertEqual(book["Hidden"]["A1"].value, "keep-hidden")
+            self.assertEqual(book["Very"].sheet_state, "veryHidden")
+            self.assertEqual(book["Very"]["B2"].value, 0)
+        finally:
+            book.close()
+
+    def test_preserves_defined_names(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book.defined_names.add(DefinedName(name="StudentAnchor", attr_text="Students!$A$1"))
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            names = {item.name: item for item in book.defined_names.values()}
+            self.assertEqual(names["StudentAnchor"].attr_text, "Students!$A$1")
+        finally:
+            book.close()
+
+    def test_rejects_defined_name_openpyxl_drops(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+
+        def mutate(name, payload):
+            if name == "xl/workbook.xml":
+                text = payload.decode("utf-8")
+                return text.replace(
+                    "<definedNames/>",
+                    '<definedNames><definedName name="LocalMark" localSheetId="0" hidden="1">'
+                    "Students!$B$1</definedName></definedNames>",
+                ).encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-name", "unsupported_defined_name:localSheetId")
+
+    def test_preserves_page_breaks_and_print_titles(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        sheet = book["Students"]
+        sheet.row_breaks.append(Break(id=2))
+        sheet.print_title_rows = "1:1"
+        sheet.freeze_panes = "A2"
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            sheet = book["Students"]
+            self.assertEqual([item.id for item in sheet.row_breaks.brk], [2])
+            self.assertEqual(sheet.print_title_rows, "$1:$1")
+            self.assertEqual(str(sheet.freeze_panes), "A2")
+        finally:
+            book.close()
+
+    def test_preserves_merged_ranges(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        book = load_workbook(path)
+        book["Students"].merge_cells("A3:B3")
+        book["Students"]["A3"] = "merged"
+        self._save_book(path, book)
+        report = self._enroll(path)
+        self.assertEqual(report.status, "verified", report.detail)
+        book = load_workbook(path)
+        try:
+            self.assertEqual([str(item) for item in book["Students"].merged_cells.ranges], ["A3:B3"])
+            self.assertEqual(book["Students"]["A3"].value, "merged")
+        finally:
+            book.close()
+
+    def test_rejects_sparkline_extension(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        sparkline = (
+            '<extLst><ext uri="{05C60535-1F16-4fd2-B633-F4F36F0B64E0}">'
+            '<x14:sparklineGroups xmlns:x14="http://schemas.microsoft.com/office/spreadsheetml/2009/9/main"/>'
+            "</ext></extLst>"
+        )
+
+        def mutate(name, payload):
+            if name == "xl/worksheets/sheet1.xml":
+                text = payload.decode("utf-8")
+                return text.replace("</worksheet>", sparkline + "</worksheet>").encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-spark", "unsupported_sparkline")
+
+    def test_rejects_extension_list(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        extension = '<extLst><ext uri="{00000000-0000-0000-0000-000000000000}"></ext></extLst>'
+
+        def mutate(name, payload):
+            if name == "xl/worksheets/sheet1.xml":
+                text = payload.decode("utf-8")
+                return text.replace("</worksheet>", extension + "</worksheet>").encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-ext", "unsupported_extension")
+
+    def test_rejects_calc_chain(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(path) as source, zipfile.ZipFile(buffer, "w") as target:
+            for info in source.infolist():
+                target.writestr(info.filename, source.read(info.filename))
+            target.writestr("xl/calcChain.xml", b"<calcChain/>")
+        path.write_bytes(buffer.getvalue())
+        self._assert_feature_rejected(path, "req-calc", "unsupported_calc_chain")
+
+    def test_rejects_unknown_relationship_type(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        extra = (
+            '<Relationship Id="rId99" '
+            'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/printerSettings" '
+            'Target="theme/theme1.xml"/>'
+        )
+
+        def mutate(name, payload):
+            if name == "xl/_rels/workbook.xml.rels":
+                text = payload.decode("utf-8")
+                return text.replace("</Relationships>", extra + "</Relationships>").encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-rel", "unsupported_relationship")
+
+    def test_rejects_external_relationship_target(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        extra = (
+            '<Relationship Id="rId99" '
+            'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" '
+            'Target="https://example.invalid/synthetic" TargetMode="External"/>'
+        )
+
+        def mutate(name, payload):
+            if name == "xl/_rels/workbook.xml.rels":
+                text = payload.decode("utf-8")
+                return text.replace("</Relationships>", extra + "</Relationships>").encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-external", "unsupported_external_link")
+
+    def test_rejects_unsupported_content_type(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+
+        def mutate(name, payload):
+            if name == "[Content_Types].xml":
+                text = payload.decode("utf-8")
+                text = text.replace(
+                    "application/vnd.openxmlformats-officedocument.theme+xml",
+                    "application/vnd.openxmlformats-officedocument.drawingml.chart+xml",
+                )
+                return text.encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-content", "unsupported_content_type")
+
+    def test_rejects_workbook_property_that_would_be_dropped(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+
+        def mutate(name, payload):
+            if name == "xl/workbook.xml":
+                text = payload.decode("utf-8")
+                return text.replace(
+                    "<workbookPr/>",
+                    '<fileVersion appName="xl"/><workbookPr/>',
+                ).encode("utf-8")
+            return payload
+
+        self._replace_zip(path, mutate)
+        self._assert_feature_rejected(path, "req-fileversion", "unsupported_workbook_property:fileVersion")
+
+    def test_temporary_save_failure_preserves_original(self) -> None:
+        path = self._new_workbook([("SCH1", "1001", "Anita", None)])
+        before = path.read_bytes()
+        fingerprint = writer.workbook_fingerprint(path)
+
+        def fail_save(workbook, destination):
+            raise OSError("simulated save")
+
+        writer._save_workbook = fail_save
+        try:
+            report = self._enroll(path)
+        finally:
+            writer._save_workbook = real_save
+        self.assertEqual(report.status, "failed")
+        self.assertEqual(report.detail, "unexpected_OSError")
+        self.assertIn("not replaced", report.recovery.lower())
+        self.assertEqual(path.read_bytes(), before)
+        self.assertEqual(writer.workbook_fingerprint(Path(report.backup_path)), fingerprint)
+        self.assertTrue(report.lock_released)
+        self.assertFalse(writer.workbook_lock_path(path).exists())
 
 
 if __name__ == "__main__":

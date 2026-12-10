@@ -1,0 +1,92 @@
+=== FAIL: test_rejects_calc_chain (wip_test_sm.StudentMasterWriterTests.test_rejects_calc_chain) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1135, in test_rejects_calc_chain
+    self._assert_feature_rejected(path, "req-calc", "unsupported_calc_chain")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== FAIL: test_rejects_defined_name_openpyxl_drops (wip_test_sm.StudentMasterWriterTests.test_rejects_defined_name_openpyxl_drops) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1061, in test_rejects_defined_name_openpyxl_drops
+    self._assert_feature_rejected(path, "req-name", "unsupported_defined_name:localSheetId")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== FAIL: test_rejects_extension_list (wip_test_sm.StudentMasterWriterTests.test_rejects_extension_list) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1125, in test_rejects_extension_list
+    self._assert_feature_rejected(path, "req-ext", "unsupported_extension")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== FAIL: test_rejects_sparkline_extension (wip_test_sm.StudentMasterWriterTests.test_rejects_sparkline_extension) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1112, in test_rejects_sparkline_extension
+    self._assert_feature_rejected(path, "req-spark", "unsupported_sparkline")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== FAIL: test_rejects_unsupported_content_type (wip_test_sm.StudentMasterWriterTests.test_rejects_unsupported_content_type) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1185, in test_rejects_unsupported_content_type
+    self._assert_feature_rejected(path, "req-content", "unsupported_content_type")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== FAIL: test_rejects_workbook_property_that_would_be_dropped (wip_test_sm.StudentMasterWriterTests.test_rejects_workbook_property_that_would_be_dropped) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 1200, in test_rejects_workbook_property_that_would_be_dropped
+    self._assert_feature_rejected(path, "req-fileversion", "unsupported_workbook_property:fileVersion")
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 871, in _assert_feature_rejected
+    self.assertEqual(report.status, "rejected", report.detail)
+AssertionError: 'verified' != 'rejected'
+- verified
++ rejected
+ : verified
+
+
+=== ERR: test_held_lock_cannot_be_replaced (wip_test_sm.StudentMasterWriterTests.test_held_lock_cannot_be_replaced) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 783, in test_held_lock_cannot_be_replaced
+    writer.recover_workbook_lock(
+TypeError: recover_workbook_lock() got an unexpected keyword argument 'owner_token'
+
+
+=== ERR: test_lock_survives_simulated_crash (wip_test_sm.StudentMasterWriterTests.test_lock_survives_simulated_crash) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 410, in test_lock_survives_simulated_crash
+    writer.recover_workbook_lock(
+TypeError: recover_workbook_lock() got an unexpected keyword argument 'owner_token'
+
+
+=== ERR: test_recover_requires_complete_matching_record (wip_test_sm.StudentMasterWriterTests.test_recover_requires_complete_matching_record) ===
+Traceback (most recent call last):
+  File "D:\EDUNEXA_TASK129_SOURCE_REPAIR\_TASK129_EVIDENCE\wip_test_student_master_writer.py", line 799, in test_recover_requires_complete_matching_record
+    writer.recover_workbook_lock(
+TypeError: recover_workbook_lock() got an unexpected keyword argument 'owner_token'
+
