@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Isolated, read-only utilities transferred from the R23 development launcher.
 
 No database access, student-record writes, enrollment, promotion, or legacy
@@ -398,19 +398,15 @@ def _is_reparse_point(path, code, platform=None):
 
 
 def _windows_reparse_attribute(path):
-    """Read the Windows reparse attribute without following the target."""
-    import ctypes
+    """Fail-closed Windows reparse probe without native WinDLL.
 
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
-    get_attributes = kernel.GetFileAttributesW
-    get_attributes.argtypes = [ctypes.c_wchar_p]
-    get_attributes.restype = ctypes.c_uint32
-
-    attrs = get_attributes(str(path))
-    if int(attrs) & 0xFFFFFFFF == 0xFFFFFFFF:
-        raise OSError(ctypes.get_last_error(), "reparse_check_indeterminate")
-
-    return interpret_file_attributes(attrs)
+    Offline Trial hardening (MASTER R1–R9): GetFileAttributesW via
+    ctypes.WinDLL is refused. Callers treat the raised OSError as an
+    indeterminate reparse check and map it to IdentityError. Pathlib
+    symlink/junction detection above remains the only positive signal.
+    This does not claim OS loader or Mode-E enforcement.
+    """
+    raise OSError(0, "reparse_check_indeterminate_no_windll")
 
 
 def _reject_reparse_chain(path, stop_at, code):

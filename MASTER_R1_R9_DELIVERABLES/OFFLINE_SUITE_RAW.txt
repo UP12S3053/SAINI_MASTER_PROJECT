@@ -1,0 +1,912 @@
+python : test_draft_school_cannot_enter_and_active_school_is_isolated 
+(test_edunexa_batch_p1.AccountTests.test_draft_school_cannot_enter_and_active_school_is_isolated) ... INFO edunexa 
+login_accepted environment=trial
+At line:5 char:1
++ python -m unittest discover -s 08_TESTING/BASELINE_SYNTHETIC -p "test ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_draft_scho...vironment=trial:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO edunexa school_created
+INFO edunexa school_created
+INFO edunexa school_login_refused
+INFO edunexa school_login_refused
+INFO edunexa school_login_accepted
+INFO edunexa school_login_accepted
+INFO edunexa school_logout
+ok
+test_school_registration_stays_draft_and_hides_the_hash 
+(test_edunexa_batch_p1.AccountTests.test_school_registration_stays_draft_and_hides_the_hash) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+ok
+test_teacher_profile_is_per_session_and_enrollment_stays_draft 
+(test_edunexa_batch_p1.AccountTests.test_teacher_profile_is_per_session_and_enrollment_stays_draft) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa login_accepted environment=trial
+INFO edunexa enrollment_created
+INFO edunexa logout
+ok
+test_dashboard_renders_every_card_without_secrets 
+(test_edunexa_batch_p1.HomeTests.test_dashboard_renders_every_card_without_secrets) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_every_card_destination_answers_and_blocked_cards_do_not_claim_success 
+(test_edunexa_batch_p1.HomeTests.test_every_card_destination_answers_and_blocked_cards_do_not_claim_success) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa card_destination_opened card_id=school-master status=NOT_IMPLEMENTED
+INFO edunexa card_destination_opened card_id=delivery status=NOT_IMPLEMENTED
+INFO edunexa card_destination_opened card_id=rates status=NOT_IMPLEMENTED
+INFO edunexa card_destination_opened card_id=documents status=NOT_IMPLEMENTED
+INFO edunexa card_destination_opened card_id=paper-order status=NOT_IMPLEMENTED
+INFO edunexa card_destination_opened card_id=id-cards status=BLOCKED
+ok
+test_ten_cards_match_the_legacy_route_table 
+(test_edunexa_batch_p1.HomeTests.test_ten_cards_match_the_legacy_route_table) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_unauthenticated_cards_and_unknown_routes_are_denied 
+(test_edunexa_batch_p1.HomeTests.test_unauthenticated_cards_and_unknown_routes_are_denied) ... ok
+test_draft_create_edit_preview_and_session_isolation 
+(test_edunexa_batch_p1.PaperTests.test_draft_create_edit_preview_and_session_isolation) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+ok
+test_filter_orders_by_merit_and_rejects_unknown_values 
+(test_edunexa_batch_p1.PaperTests.test_filter_orders_by_merit_and_rejects_unknown_values) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_invalid_draft_payloads_do_not_write_a_document 
+(test_edunexa_batch_p1.PaperTests.test_invalid_draft_payloads_do_not_write_a_document) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_paper_page_can_create_a_draft_from_the_form 
+(test_edunexa_batch_p1.PaperTests.test_paper_page_can_create_a_draft_from_the_form) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+ok
+test_allow_lists_match_the_recorded_enrollment_rule 
+(test_edunexa_batch_p1.SecurityTests.test_allow_lists_match_the_recorded_enrollment_rule) ... ok
+test_platform_source_has_no_live_dependency 
+(test_edunexa_batch_p1.SecurityTests.test_platform_source_has_no_live_dependency) ... ok
+test_assets_sections_template_and_malformed_questions 
+(test_edunexa_batch_p3.PaperEngineTests.test_assets_sections_template_and_malformed_questions) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+ok
+test_authentication_ownership_and_school_isolation 
+(test_edunexa_batch_p3.PaperEngineTests.test_authentication_ownership_and_school_isolation) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_docx_generation_order_and_cleanup (test_edunexa_batch_p3.PaperEngineTests.test_docx_generation_order_and_cleanup) 
+... INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=639d7caf2db24cce3a3b5decf45a99cfd94e7a5bf9c0b6f1cc52b056a55c1a70 
+paper_code=SYN-DRAFT-1 pdf_sha256=5dbe18e789dd24c8915af0934b7f3dd3a3455e96009d0a63b62cf76695d9cdb4
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=6a30a0740901e590bda7ed7fcae11693611c0ef3bd877a329a18809212fc106d 
+paper_code=SYN-DRAFT-2 pdf_sha256=7c6ebb878b2c62c5028dc9e6583821d774d8471758a4de1f3daa4c4f7a54d1d1
+ok
+test_header_mapping_cannot_put_address_in_board 
+(test_edunexa_batch_p3.PaperEngineTests.test_header_mapping_cannot_put_address_in_board) ... ok
+test_selection_rules_total_and_empty_edit 
+(test_edunexa_batch_p3.PaperEngineTests.test_selection_rules_total_and_empty_edit) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+ok
+test_catalog_rejects_unknown_and_live_board_codes 
+(test_edunexa_batch_p4.SubjectWizardTests.test_catalog_rejects_unknown_and_live_board_codes) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa login_accepted environment=trial
+ok
+test_draft_ownership_empty_edit_and_school_denial 
+(test_edunexa_batch_p4.SubjectWizardTests.test_draft_ownership_empty_edit_and_school_denial) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa enrollment_created
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_wizard_opens_a_paper_draft_and_docx 
+(test_edunexa_batch_p4.SubjectWizardTests.test_wizard_opens_a_paper_draft_and_docx) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa enrollment_created
+INFO edunexa enrollment_created
+INFO edunexa paper_draft_created
+INFO edunexa login_accepted environment=trial
+INFO edunexa paper_pdf_generated docx_sha256=639d7caf2db24cce3a3b5decf45a99cfd94e7a5bf9c0b6f1cc52b056a55c1a70 
+paper_code=SYN-DRAFT-1 pdf_sha256=ae292ebd9907fc104b504711b7bf2c242cfae7ab89c34bdb93bdfa8db505dc2b
+INFO edunexa enrollment_created
+ok
+test_authorization_types_and_draft_consumers 
+(test_edunexa_batch_p5.StudentWorkflowTests.test_authorization_types_and_draft_consumers) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_blank_fill_protection_and_immutability 
+(test_edunexa_batch_p5.StudentWorkflowTests.test_blank_fill_protection_and_immutability) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_duplicate_identity_and_cross_school_isolation 
+(test_edunexa_batch_p5.StudentWorkflowTests.test_duplicate_identity_and_cross_school_isolation) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_enrollment_retrieval_and_school_association 
+(test_edunexa_batch_p5.StudentWorkflowTests.test_enrollment_retrieval_and_school_association) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_expired_session_and_concurrent_enrollment 
+(test_edunexa_batch_p5.StudentWorkflowTests.test_expired_session_and_concurrent_enrollment) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_schedule_roll_and_output (test_edunexa_batch_p6.AdmitCardTests.test_schedule_roll_and_output) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_isolation_paths_and_images (test_edunexa_batch_p6.DocumentSecurityTests.test_isolation_paths_and_images) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+ok
+test_card_sheet_photo_and_qr (test_edunexa_batch_p6.IdCardTests.test_card_sheet_photo_and_qr) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_missing_photo_draft_and_cr80 (test_edunexa_batch_p6.IdCardTests.test_missing_photo_draft_and_cr80) ... INFO 
+edunexa login_accepted environment=trial
+ok
+test_invalid_marks_are_rejected (test_edunexa_batch_p6.MarksheetTests.test_invalid_marks_are_rejected) ... INFO 
+edunexa login_accepted environment=trial
+ok
+test_totals_percentage_and_unresolved_grade 
+(test_edunexa_batch_p6.MarksheetTests.test_totals_percentage_and_unresolved_grade) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_generation_writes_one_register_row_and_download_stays_inside_output 
+(test_edunexa_batch_p7.PaperRegisterTests.test_generation_writes_one_register_row_and_download_stays_inside_output) 
+... INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=a1361f8fd4b1a87076aa6e80c06d4884c833399e5961148b8c601d0e6cdbcd75 
+paper_code=SYN-DRAFT-1 pdf_sha256=a67b2ec42e9b693a1f0047f6158f0d3c0bae9ab29d33901b78b4b397e975fb31
+INFO edunexa paper_pdf_generated docx_sha256=a1361f8fd4b1a87076aa6e80c06d4884c833399e5961148b8c601d0e6cdbcd75 
+paper_code=SYN-DRAFT-1 pdf_sha256=15427bb531f395af6aa1dbac65d9e61fa59f83eccf02da3d5a60566fdeb9919a
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_register_failure_keeps_the_document 
+(test_edunexa_batch_p7.PaperRegisterTests.test_register_failure_keeps_the_document) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=bcb42cef1462a3adf4efe996ac80ee614353764357511d653d597f8c169548e0 
+paper_code=SYN-DRAFT-1 pdf_sha256=b4db3670f2b3d3162f36c8edfc6b41e23c8b8c81442c8f05e2498c253e0c1be9
+ok
+test_register_module_has_no_network_client 
+(test_edunexa_batch_p7.PaperRegisterTests.test_register_module_has_no_network_client) ... ok
+test_store_preserves_blank_updates_and_rejects_a_name_conflict 
+(test_edunexa_batch_p7.PaperRegisterTests.test_store_preserves_blank_updates_and_rejects_a_name_conflict) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=bcb42cef1462a3adf4efe996ac80ee614353764357511d653d597f8c169548e0 
+paper_code=SYN-DRAFT-1 pdf_sha256=69769c24c1edd117788161972e28f6bac5cb53b705fe9bd98515d15d7663d874
+ok
+test_invalid_images_do_not_write_a_document 
+(test_edunexa_batch_p7_1.WorksheetCompositeTests.test_invalid_images_do_not_write_a_document) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+ok
+test_register_failure_and_download_rules_remain 
+(test_edunexa_batch_p7_1.WorksheetCompositeTests.test_register_failure_and_download_rules_remain) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=9a795187242a0e25c8fc06eac116b95c89dc86ed8c213501f5baacba359262ad 
+paper_code=SYN-DRAFT-1 pdf_sha256=40e7895a16acda8da6816a96a6fd7098c3181df5d67b6a9f73f8c0843ca81e8e
+ok
+test_worksheet_images_keep_their_pixel_size_and_text_questions_stay_plain (test_edunexa_batch_p7_1.WorksheetCompositeTe
+sts.test_worksheet_images_keep_their_pixel_size_and_text_questions_stay_plain) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=0c75e433a9027d9174aa4a78dbee030045e9821cb2e1d62670969293fe09b75a 
+paper_code=SYN-DRAFT-1 pdf_sha256=ba8c05722f74da1b08e19c355b7b21bbe20faa3349ec403fe9b0c31a46e8cc01
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=685f8703045eefd6cb93ccd1bd4f6013765a103b0f712467a747e0d31451971f 
+paper_code=SYN-DRAFT-2 pdf_sha256=cfcf77af1617b95983f317bd4d4d2ca3e4b77d0cc997421b1f7932453c0f116b
+ok
+test_failures_keep_completed_files_and_reject_a_bad_pdf 
+(test_edunexa_batch_p7_2.PaperPdfTests.test_failures_keep_completed_files_and_reject_a_bad_pdf) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=725390a88117fcdf2a21687dbf78df807e5e2ad1960bce71663201da2265c50e 
+paper_code=SYN-DRAFT-2 pdf_sha256=88ec9d18903cb7ba8ea8b66ee8d0483a7db4923df554afbd08fa302160a573fd
+INFO edunexa paper_draft_created
+EOF marker not found
+ok
+test_pdf_matches_the_draft_and_download_stays_with_the_teacher 
+(test_edunexa_batch_p7_2.PaperPdfTests.test_pdf_matches_the_draft_and_download_stays_with_the_teacher) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=cc3bbcc3aedd9a06a38243eea3557a66dd04e859941a80d15fdcc9a168e749df 
+paper_code=SYN-DRAFT-1 pdf_sha256=6a34f1fb0c78b426a8ede2287b907ad4d5343cdc51c087018c62ddaef35b6f4c
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=660cc41648be1735dad733c614fe062be3a9d83d7727ff66adcc028cdd8e18b6 
+paper_code=SYN-DRAFT-2 pdf_sha256=854b7f9d338d2cc8c392dd9e9982cc91607a9edf11e363f59437a10741b6645b
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=7565a7a4b921e1862bb0c00d399d6314c5d8c4ba78b37d9b24e193a468885b97 
+paper_code=SYN-DRAFT-3 pdf_sha256=a1164a9e5f2c79ad8240514582202d67b159899e50c74127db0bbae8c47d658e
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_create_modify_delete_and_rename_are_not_approved 
+(test_edunexa_dependency_register.ChangeControlTests.test_create_modify_delete_and_rename_are_not_approved) ... ok
+test_scanner_and_emit_are_idempotent_and_fail_closed 
+(test_edunexa_dependency_register.ChangeControlTests.test_scanner_and_emit_are_idempotent_and_fail_closed) ... ok
+test_unregistered_hash_dependency_and_duplicates 
+(test_edunexa_dependency_register.ChangeControlTests.test_unregistered_hash_dependency_and_duplicates) ... ok
+test_critical_files_have_impacts_tests_and_dossiers 
+(test_edunexa_dependency_register.DependencyRegisterTests.test_critical_files_have_impacts_tests_and_dossiers) ... ok
+test_inventory_matches_the_tree_and_ids_are_unique 
+(test_edunexa_dependency_register.DependencyRegisterTests.test_inventory_matches_the_tree_and_ids_are_unique) ... ok
+test_policy_requires_the_register_before_approval 
+(test_edunexa_dependency_register.DependencyRegisterTests.test_policy_requires_the_register_before_approval) ... ok
+test_relationships_are_unique_and_labeled 
+(test_edunexa_dependency_register.DependencyRegisterTests.test_relationships_are_unique_and_labeled) ... ok
+test_password_reset_and_deactivation_keep_the_rows 
+(test_edunexa_master_register.MasterRegisterTests.test_password_reset_and_deactivation_keep_the_rows) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa teacher_created account_id=TCH01
+INFO edunexa school_created
+INFO edunexa teacher_password_reset account_id=TCH01
+INFO edunexa teacher_deactivated account_id=TCH01
+INFO edunexa school_deactivated school_code=SCH01
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_school_and_teacher_login_history_syncs_without_secrets 
+(test_edunexa_master_register.MasterRegisterTests.test_school_and_teacher_login_history_syncs_without_secrets) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa teacher_created account_id=TCH01
+INFO edunexa school_created
+INFO edunexa logout
+INFO edunexa login_refused
+INFO edunexa school_login_refused
+INFO edunexa school_login_refused
+INFO edunexa login_accepted environment=trial
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_teacher_registration_does_not_replace_trial_login 
+(test_edunexa_master_register.MasterRegisterTests.test_teacher_registration_does_not_replace_trial_login) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa teacher_created account_id=TCH01
+INFO edunexa logout
+INFO edunexa login_refused
+INFO edunexa login_accepted environment=trial
+ok
+test_image_manifest_checks_synthetic_files_and_blocks_live_links 
+(test_edunexa_paper_corrections.PaperCorrectionTests.test_image_manifest_checks_synthetic_files_and_blocks_live_links) 
+... ok
+test_manifest_history_and_download_integrity 
+(test_edunexa_paper_corrections.PaperCorrectionTests.test_manifest_history_and_download_integrity) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=b055f898f1288a9676ebe86a5bea46da423247ff8f032ce29b0fdbdc78eaba43 
+paper_code=SYN-DRAFT-1 pdf_sha256=9fbc6f83b6216718ccbc56447a82ae7767582493e1196dcb288b7ef3667909b0
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+INFO edunexa paper_pdf_generated docx_sha256=b055f898f1288a9676ebe86a5bea46da423247ff8f032ce29b0fdbdc78eaba43 
+paper_code=SYN-DRAFT-1 pdf_sha256=95598ffa23bbb03338ccf032e91e2b87d3e41e5f3e6d3fd40cc0ce19ea402807
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=637dfda0be4fd29bc93f5fa20223ae400174657a5f96d3f4a092113db24b1489 
+paper_code=SYN-DRAFT-2 pdf_sha256=ae26891b8c9f3df35bd22a5751ddab66d7549b4e9989729938402a4028a5352d
+ok
+test_pdf_matches_the_documented_heading_without_a_contact_line 
+(test_edunexa_paper_corrections.PaperCorrectionTests.test_pdf_matches_the_documented_heading_without_a_contact_line) 
+... INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=0adaacb05cc41a032793ec8d6b748b19c21fb0e6ecb76be7b5f27fe9f8deaafc 
+paper_code=SYN-DRAFT-1 pdf_sha256=fe66a1179908160b5bdebb81bd9a698ff6fb7dcbdf4b4ec210bfb5fe1033cbd1
+ok
+test_register_manifest_and_image_failures_stay_unpublished 
+(test_edunexa_paper_corrections.PaperCorrectionTests.test_register_manifest_and_image_failures_stay_unpublished) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=e598016dc0cd81016506204e744d416105f23dd6a652fb6319f7dab92b285982 
+paper_code=SYN-DRAFT-1 pdf_sha256=b95ae4b42a51393db999398a53dc19f23423ee0e7e642dc38ff5633664d9a30d
+INFO edunexa paper_pdf_generated docx_sha256=e598016dc0cd81016506204e744d416105f23dd6a652fb6319f7dab92b285982 
+paper_code=SYN-DRAFT-1 pdf_sha256=dfff43104f2af6bad1a9c8f7fd24dcffb997ad972a92841d7ac3e93a57aa1fc6
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+ok
+test_download_authorization_and_multipage_layout 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_download_authorization_and_multipage_layout) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=c6deeb20702a3f4005afe0d67491461b995e677e19ced269827eb89df7cabbcd 
+paper_code=SYN-DRAFT-1 pdf_sha256=96fe3500326b95f3de7e25f1ecf47965333d8754d94d6beee016573428546b73
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=bf1c676b3e300bf0b6f39070158cf590cad67fdfa105e6bdf72078455722ca2d 
+paper_code=SYN-DRAFT-2 pdf_sha256=235d26f9f6f8cb33a0f7c4ba357a25657b478238a8b3a6e2e3276a21b27d6d99
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=a128c93e1d3c04c29b6477e6d435665594f6fe8bfa0294b7ed27cb6c2431ec14 
+paper_code=SYN-DRAFT-3 pdf_sha256=d3e79f36d2e608a3a2ba92521b923e524d7c8ced264623deb6e67f3e4e239d76
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+INFO edunexa paper_draft_created
+ok
+test_lkg_and_ukg_worksheets_keep_order_ratio_and_one_composite 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_lkg_and_ukg_worksheets_keep_order_ratio_and_one_composite) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=59c6d8cdcd373409d4be04f609b94fbc2779ea3b98f74a943d4fd05a5632f15b 
+paper_code=SYN-DRAFT-1 pdf_sha256=e58cbdebf9cad8e41f1e470d3d27d2899d046ff4238b47b3d9d7cd3b89ef5ac0
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=dc356d6bc0aec17246c5cb985c61d73d847f47381ac7424fc6211949b7237b2b 
+paper_code=SYN-DRAFT-2 pdf_sha256=1207017fb26823345935c13a9f59151c1880e3a6e6f62c0fb6094ef3601ddd17
+ok
+test_name_conflict_and_register_failure_keep_files_unpublished 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_name_conflict_and_register_failure_keep_files_unpublished) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=c6deeb20702a3f4005afe0d67491461b995e677e19ced269827eb89df7cabbcd 
+paper_code=SYN-DRAFT-1 pdf_sha256=4778ee7fec9ecac12bbf7a7f854224cb98f071c4d10c20bb8255a3f23ca98d90
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=a92188ba6f1f1a79087d6e503b66e31f6ecb678c74c07eab5322ed4f431835cd 
+paper_code=SYN-DRAFT-2 pdf_sha256=3369b3a7b623f01d8304f40a0e612663b8eb26cef5d039d5225140168f9ddf10
+INFO edunexa paper_pdf_generated docx_sha256=a92188ba6f1f1a79087d6e503b66e31f6ecb678c74c07eab5322ed4f431835cd 
+paper_code=SYN-DRAFT-2 pdf_sha256=c455a5a9ca7a26bf4ed6b4597d167d10bcd77fcdec7237156546991250e7ed0c
+ok
+test_repeat_generation_preserves_blank_fields_and_other_rows 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_repeat_generation_preserves_blank_fields_and_other_rows) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=573e1d4ed4948656ba4bae5f3f8c0e46967525552d61e59a1a95096e9272661e 
+paper_code=SYN-DRAFT-1 pdf_sha256=06c84c6f304b0a07281b1a4eb2be1d699fc95bc77213eb9ebbe52226251154a7
+INFO edunexa paper_pdf_generated docx_sha256=ad87dc3ba07f7cd018fd396316236254d402fbdc8ead0353ecff4d3933d80f4c 
+paper_code=SYN-DRAFT-2 pdf_sha256=b6c928379fe8fe670f309d3aeebbfae3ba1df6f89b34aab0665cba6dfa3c2cd9
+INFO edunexa paper_pdf_generated docx_sha256=573e1d4ed4948656ba4bae5f3f8c0e46967525552d61e59a1a95096e9272661e 
+paper_code=SYN-DRAFT-1 pdf_sha256=33c17dff7be7d4db29dfaa5bdf407f08f4ec1174131adbe3ff34e4cb0ee939cc
+ok
+test_text_only_paper_is_consistent_across_docx_pdf_and_register 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_text_only_paper_is_consistent_across_docx_pdf_and_register) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=2161a8496daa41923b792097ec10574ca66166f95a0ee5cf0aa969660d02ea29 
+paper_code=SYN-DRAFT-1 pdf_sha256=5a10ef30e73ddc42f4e4839be6e4638d206bfa02ba0de2e86d5c9d4573509ef3
+ok
+test_writer_failures_leave_a_prior_success_unchanged 
+(test_edunexa_paper_e2e.PaperWorkflowTests.test_writer_failures_leave_a_prior_success_unchanged) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=bfcf20ee01ebb6cfef11c14114d56e7518af735f7a3fb9852354ac045df36cd1 
+paper_code=SYN-DRAFT-1 pdf_sha256=feafba2b84bbb00a5472b9da53469afc778bbbea71fe053d35891636af66d92f
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+ok
+test_existing_image_library_is_the_paper_asset_root 
+(test_edunexa_platform.AssetRootConfigurationTests.test_existing_image_library_is_the_paper_asset_root) ... INFO 
+edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=bf2da7b7474f627d64a599d985a2c004a98cdd228b9a8f2f19dc270e2b7a1d27 
+paper_code=SYN-DRAFT-1 pdf_sha256=14a5844af0c46cb5281498d9a06791146708f7f96704e1b0c1d8691b15fa0b8d
+ok
+test_missing_asset_directory_stays_unconfigured 
+(test_edunexa_platform.AssetRootConfigurationTests.test_missing_asset_directory_stays_unconfigured) ... INFO edunexa 
+paper_draft_created
+ok
+test_trial_catalog_replaces_fixtures_and_a_missing_catalog_is_visible (test_edunexa_platform.AssetRootConfigurationTest
+s.test_trial_catalog_replaces_fixtures_and_a_missing_catalog_is_visible) ... ok
+test_blank_submission_keeps_existing_value 
+(test_edunexa_platform.PlatformTests.test_blank_submission_keeps_existing_value) ... ok
+test_diagnostics_and_log_reject_secrets (test_edunexa_platform.PlatformTests.test_diagnostics_and_log_reject_secrets) 
+... ok
+test_expired_marker_refuses_login (test_edunexa_platform.PlatformTests.test_expired_marker_refuses_login) ... ok
+test_foundation_does_not_import_live_modules 
+(test_edunexa_platform.PlatformTests.test_foundation_does_not_import_live_modules) ... ok
+test_health_hides_secret_values (test_edunexa_platform.PlatformTests.test_health_hides_secret_values) ... ok
+test_login_logout_and_home_gate (test_edunexa_platform.PlatformTests.test_login_logout_and_home_gate) ... INFO edunexa 
+login_refused
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+ok
+test_login_page_is_public_and_session_follows_the_password 
+(test_edunexa_platform.PlatformTests.test_login_page_is_public_and_session_follows_the_password) ... INFO edunexa 
+login_refused
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+ok
+test_marker_is_created_once (test_edunexa_platform.PlatformTests.test_marker_is_created_once) ... ok
+test_missing_secret_does_not_start_a_session 
+(test_edunexa_platform.PlatformTests.test_missing_secret_does_not_start_a_session) ... ok
+test_path_resolver_rejects_escape (test_edunexa_platform.PlatformTests.test_path_resolver_rejects_escape) ... ok
+test_production_requires_secrets (test_edunexa_platform.PlatformTests.test_production_requires_secrets) ... ok
+test_anonymous_import_is_refused 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_anonymous_import_is_refused) ... ok
+test_duplicate_and_malformed_records_are_rejected 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_duplicate_and_malformed_records_are_rejected) ... 
+INFO edunexa login_accepted environment=trial
+ok
+test_image_manifest_checks_only_named_files 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_image_manifest_checks_only_named_files) ... INFO 
+edunexa login_accepted environment=trial
+ok
+test_imported_questions_generate_and_stay_with_the_owner 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_imported_questions_generate_and_stay_with_the_owner) 
+... INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=3c2c771b9b0ed8b6e18c1d1fe8df80e1fdb442f6a1be354bb1d2f09c5cf05f2b 
+paper_code=SYN-DRAFT-1 pdf_sha256=1452846e23c6c3689337871b450fe9f9b6df98c3612ddacbe9eba020b17ae784
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_refused
+INFO edunexa school_login_accepted
+ok
+test_missing_optional_fields_and_filters 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_missing_optional_fields_and_filters) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+ok
+test_valid_import_preserves_identity_text_type_and_marks 
+(test_edunexa_question_bank_adapter.QuestionBankAdapterTests.test_valid_import_preserves_identity_text_type_and_marks) 
+... INFO edunexa login_accepted environment=trial
+INFO edunexa paper_draft_created
+ok
+test_imported_question_keeps_teacher_marks_and_registers_the_paper (test_edunexa_question_bank_import.QuestionBankImpor
+tTests.test_imported_question_keeps_teacher_marks_and_registers_the_paper) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=b8771bde4e6c1d87217fcf9bca5e4c62b7dcb459e07bffaaf00b9b8a75d20327 
+paper_code=SYN-DRAFT-1 pdf_sha256=5030c412b993cd83f72704b821168da09aa303d69874ddf8da73fca9552fc1db
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=22a589f227b95f5a4c72f7936c13c29b7838c6699ecd9ab69eb4e41b5593fa8a 
+paper_code=SYN-DRAFT-2 pdf_sha256=9e8a5d77f600743549cbadce4bfcb9cf9f07e152704ffb74b57bca505121cca6
+ok
+test_json_export_commit_can_be_repeated 
+(test_edunexa_question_bank_import.QuestionBankImportTests.test_json_export_commit_can_be_repeated) ... ok
+test_preview_classifies_without_writing_and_commit_is_idempotent (test_edunexa_question_bank_import.QuestionBankImportT
+ests.test_preview_classifies_without_writing_and_commit_is_idempotent) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa paper_draft_created
+ok
+test_route_stays_disabled_and_rejects_a_request_path 
+(test_edunexa_question_bank_import.QuestionBankImportTests.test_route_stays_disabled_and_rejects_a_request_path) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+ok
+test_schema_path_and_read_only_guards 
+(test_edunexa_question_bank_import.QuestionBankImportTests.test_schema_path_and_read_only_guards) ... ok
+test_absolute_path_rejection 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_absolute_path_rejection) ... ok
+test_asset_root_escape_rejection 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_asset_root_escape_rejection) ... ok
+test_column_contract_matches_the_importer 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_column_contract_matches_the_importer) ... ok
+test_conflicting_image_paths 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_conflicting_image_paths) ... ok
+test_csv_sha256_verification 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_csv_sha256_verification) ... ok
+test_disabled_by_default (test_edunexa_question_image_export.QuestionImageExportTests.test_disabled_by_default) ... ok
+test_drive_prefix_is_rejected 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_drive_prefix_is_rejected) ... ok
+test_duplicate_question_id (test_edunexa_question_image_export.QuestionImageExportTests.test_duplicate_question_id) 
+... ok
+test_invalid_database_path (test_edunexa_question_image_export.QuestionImageExportTests.test_invalid_database_path) 
+... ok
+test_invalid_question_id (test_edunexa_question_image_export.QuestionImageExportTests.test_invalid_question_id) ... ok
+test_missing_configured_database_path 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_missing_configured_database_path) ... ok
+test_missing_enable_flag (test_edunexa_question_image_export.QuestionImageExportTests.test_missing_enable_flag) ... ok
+test_missing_image_path (test_edunexa_question_image_export.QuestionImageExportTests.test_missing_image_path) ... ok
+test_missing_image_reference 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_missing_image_reference) ... ok
+test_missing_required_column 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_missing_required_column) ... ok
+test_missing_source_table (test_edunexa_question_image_export.QuestionImageExportTests.test_missing_source_table) ... 
+ok
+test_no_accidental_production_path_fallback 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_no_accidental_production_path_fallback) ... ok
+test_no_modification_of_source_database 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_no_modification_of_source_database) ... ok
+test_no_partial_csv_on_failure 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_no_partial_csv_on_failure) ... ok
+test_path_traversal_rejection 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_path_traversal_rejection) ... ok
+test_provenance_consistency (test_edunexa_question_image_export.QuestionImageExportTests.test_provenance_consistency) 
+... ok
+test_query_only_enforcement (test_edunexa_question_image_export.QuestionImageExportTests.test_query_only_enforcement) 
+... ok
+test_read_only_connection_enforcement 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_read_only_connection_enforcement) ... ok
+test_source_hash_change_detection 
+(test_edunexa_question_image_export.QuestionImageExportTests.test_source_hash_change_detection) ... ok
+test_successful_export (test_edunexa_question_image_export.QuestionImageExportTests.test_successful_export) ... ok
+test_unknown_schema_fields (test_edunexa_question_image_export.QuestionImageExportTests.test_unknown_schema_fields) 
+... ok
+test_activation_helper_is_not_a_route (test_edunexa_review.ReviewTests.test_activation_helper_is_not_a_route) ... ok
+test_boolean_question_id_is_not_coerced (test_edunexa_review.ReviewTests.test_boolean_question_id_is_not_coerced) ... 
+INFO edunexa login_accepted environment=trial
+ok
+test_concurrent_drafts_keep_distinct_ids (test_edunexa_review.ReviewTests.test_concurrent_drafts_keep_distinct_ids) 
+... INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+INFO edunexa paper_draft_created
+ok
+test_corrupt_marker_is_refused_without_echoing_its_contents 
+(test_edunexa_review.ReviewTests.test_corrupt_marker_is_refused_without_echoing_its_contents) ... ok
+test_forged_cookie_does_not_open_a_session 
+(test_edunexa_review.ReviewTests.test_forged_cookie_does_not_open_a_session) ... ok
+test_health_and_logs_do_not_expose_paths_or_secrets 
+(test_edunexa_review.ReviewTests.test_health_and_logs_do_not_expose_paths_or_secrets) ... ok
+test_low_round_password_hash_cannot_authenticate 
+(test_edunexa_review.ReviewTests.test_low_round_password_hash_cannot_authenticate) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa school_created
+INFO edunexa logout
+INFO edunexa school_login_refused
+ok
+test_non_string_school_fields_are_rejected 
+(test_edunexa_review.ReviewTests.test_non_string_school_fields_are_rejected) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_school_login_drops_the_teacher_session 
+(test_edunexa_review.ReviewTests.test_school_login_drops_the_teacher_session) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa school_created
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_login_accepted
+ok
+test_session_cookie_is_httponly (test_edunexa_review.ReviewTests.test_session_cookie_is_httponly) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_teacher_login_drops_the_school_session 
+(test_edunexa_review.ReviewTests.test_teacher_login_drops_the_school_session) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa school_created
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa login_accepted environment=trial
+ok
+test_truthy_teacher_flag_is_not_a_session (test_edunexa_review.ReviewTests.test_truthy_teacher_flag_is_not_a_session) 
+... ok
+test_unexpected_method_is_json_and_has_no_traceback 
+(test_edunexa_review.ReviewTests.test_unexpected_method_is_json_and_has_no_traceback) ... ok
+test_aligned_codes_stay_independent (test_edunexa_school_master.SchoolMasterTests.test_aligned_codes_stay_independent) 
+... INFO edunexa login_accepted environment=trial
+ok
+test_blank_field_preservation_and_nonempty_protection 
+(test_edunexa_school_master.SchoolMasterTests.test_blank_field_preservation_and_nonempty_protection) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_cross_domain_conflict_does_not_copy_fields 
+(test_edunexa_school_master.SchoolMasterTests.test_cross_domain_conflict_does_not_copy_fields) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_draft_cannot_activate_or_enter_from_the_domain_record 
+(test_edunexa_school_master.SchoolMasterTests.test_draft_cannot_activate_or_enter_from_the_domain_record) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa logout
+ok
+test_duplicate_school_code_is_rejected 
+(test_edunexa_school_master.SchoolMasterTests.test_duplicate_school_code_is_rejected) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_invalid_types_and_path_traversal_are_rejected 
+(test_edunexa_school_master.SchoolMasterTests.test_invalid_types_and_path_traversal_are_rejected) ... INFO edunexa 
+login_accepted environment=trial
+ok
+test_school_session_cannot_read_another_school_and_teacher_can 
+(test_edunexa_school_master.SchoolMasterTests.test_school_session_cannot_read_another_school_and_teacher_can) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa logout
+INFO edunexa school_created
+INFO edunexa school_login_accepted
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+ok
+test_valid_synthetic_school_creation 
+(test_edunexa_school_master.SchoolMasterTests.test_valid_synthetic_school_creation) ... INFO edunexa login_accepted 
+environment=trial
+ok
+test_anonymous_and_other_school_are_refused 
+(test_edunexa_school_portal.SchoolPortalTests.test_anonymous_and_other_school_are_refused) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH02
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_plan_saved plan_id=1 school_code=SCH02
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_card_job_ledger_payment_and_staff_approval 
+(test_edunexa_school_portal.SchoolPortalTests.test_card_job_ledger_payment_and_staff_approval) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_job_requested job_id=1 school_code=SCH01
+INFO edunexa portal_payment_claimed payment_id=1 school_code=SCH01
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa portal_payment_approved payment_id=1 school_code=SCH01
+ok
+test_dashboard_lists_eight_modules_for_a_school 
+(test_edunexa_school_portal.SchoolPortalTests.test_dashboard_lists_eight_modules_for_a_school) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_id_card_photo_and_protected_identity 
+(test_edunexa_school_portal.SchoolPortalTests.test_id_card_photo_and_protected_identity) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_paper_plan_and_existing_questions 
+(test_edunexa_school_portal.SchoolPortalTests.test_paper_plan_and_existing_questions) ... INFO edunexa login_accepted 
+environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_plan_saved plan_id=1 school_code=SCH01
+INFO edunexa paper_draft_created
+INFO edunexa paper_pdf_generated docx_sha256=6501fe787b6fe3884c703cad8b23c1345aaa98bbd6bf9a7b44f50430d61d3f33 
+paper_code=SYN-DRAFT-1 pdf_sha256=67d1ffb780d60be0e0ce9208384a9fb8d5755ed5e719629355937706b957ba8a
+ok
+test_results_validate_and_do_not_replace_marks 
+(test_edunexa_school_portal.SchoolPortalTests.test_results_validate_and_do_not_replace_marks) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_plan_saved plan_id=1 school_code=SCH01
+ok
+test_shipping_and_production_stay_with_staff 
+(test_edunexa_school_portal.SchoolPortalTests.test_shipping_and_production_stay_with_staff) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_shipping_saved school_code=SCH01
+INFO edunexa portal_queue_joined school_code=SCH01 work_type=id_cards
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa portal_queue_status queue_id=1 status=STARTED
+ok
+test_show_student_stays_inside_the_school 
+(test_edunexa_school_portal.SchoolPortalTests.test_show_student_stays_inside_the_school) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+INFO edunexa portal_plan_saved plan_id=1 school_code=SCH01
+INFO edunexa logout
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH02
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_bsm_stays_draft_and_keeps_its_hash_after_restart 
+(test_edunexa_school_register.SchoolRegisterTests.test_bsm_stays_draft_and_keeps_its_hash_after_restart) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_login_refused
+ok
+test_draft_school_cannot_enter_and_active_school_can 
+(test_edunexa_school_register.SchoolRegisterTests.test_draft_school_cannot_enter_and_active_school_can) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa logout
+INFO edunexa school_login_refused
+INFO edunexa login_accepted environment=trial
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_local_workbook_edits_stay_until_reconciliation 
+(test_edunexa_school_register.SchoolRegisterTests.test_local_workbook_edits_stay_until_reconciliation) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa school_created
+ok
+test_one_workbook_holds_every_school_without_duplicate_codes 
+(test_edunexa_school_register.SchoolRegisterTests.test_one_workbook_holds_every_school_without_duplicate_codes) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa school_created
+ok
+test_password_reset_changes_the_hash_and_keeps_the_school 
+(test_edunexa_school_register.SchoolRegisterTests.test_password_reset_changes_the_hash_and_keeps_the_school) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa school_password_reset school_code=SCH01
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_refused
+INFO edunexa school_login_accepted
+ok
+test_register_page_shows_the_workbook_path_to_the_teacher_only 
+(test_edunexa_school_register.SchoolRegisterTests.test_register_page_shows_the_workbook_path_to_the_teacher_only) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+ok
+test_repeat_export_matches_and_backs_up_the_previous_workbook 
+(test_edunexa_school_register.SchoolRegisterTests.test_repeat_export_matches_and_backs_up_the_previous_workbook) ... 
+INFO edunexa login_accepted environment=trial
+INFO edunexa school_created
+ok
+test_school_user_cannot_activate_or_reset_a_password 
+(test_edunexa_school_register.SchoolRegisterTests.test_school_user_cannot_activate_or_reset_a_password) ... INFO 
+edunexa login_accepted environment=trial
+INFO edunexa school_created
+INFO edunexa portal_entry_authorized school_code=SCH01
+INFO edunexa logout
+INFO edunexa school_login_accepted
+ok
+test_workbook_never_contains_a_password_or_hash 
+(test_edunexa_school_register.SchoolRegisterTests.test_workbook_never_contains_a_password_or_hash) ... INFO edunexa 
+login_accepted environment=trial
+INFO edunexa school_created
+ok
+test_correct_folder_is_accepted (test_foundation_guards.FoundationGuardTests.test_correct_folder_is_accepted) ... ok
+test_draft_enrollment_stays_inactive 
+(test_foundation_guards.FoundationGuardTests.test_draft_enrollment_stays_inactive) ... ok
+test_wrong_folder_is_refused (test_foundation_guards.FoundationGuardTests.test_wrong_folder_is_refused) ... ok
+test_active_offline_paths_have_no_windll 
+(test_master_r1_r9_static_guards.MasterR1R9StaticGuardTests.test_active_offline_paths_have_no_windll) ... ok
+test_csv_pid_alive_is_fail_closed_without_native 
+(test_master_r1_r9_static_guards.MasterR1R9StaticGuardTests.test_csv_pid_alive_is_fail_closed_without_native) ... ok
+test_safe_utilities_reparse_probe_refuses_windll 
+(test_master_r1_r9_static_guards.MasterR1R9StaticGuardTests.test_safe_utilities_reparse_probe_refuses_windll) ... ok
+test_student_master_windll_residual_is_inventory_known 
+(test_master_r1_r9_static_guards.MasterR1R9StaticGuardTests.test_student_master_windll_residual_is_inventory_known) 
+... ok
+test_backup_cleanup_error_is_reported 
+(test_student_master_writer.StudentMasterWriterTests.test_backup_cleanup_error_is_reported) ... ok
+test_backup_sha256_matches_original 
+(test_student_master_writer.StudentMasterWriterTests.test_backup_sha256_matches_original) ... ok
+test_empty_ocr_does_not_clear (test_student_master_writer.StudentMasterWriterTests.test_empty_ocr_does_not_clear) ... 
+ok
+test_exactly_one_save (test_student_master_writer.StudentMasterWriterTests.test_exactly_one_save) ... ok
+test_fill_blank_cell (test_student_master_writer.StudentMasterWriterTests.test_fill_blank_cell) ... ok
+test_held_lock_cannot_be_replaced 
+(test_student_master_writer.StudentMasterWriterTests.test_held_lock_cannot_be_replaced) ... ok
+test_lock_fsync_failure_removes_partial_lock 
+(test_student_master_writer.StudentMasterWriterTests.test_lock_fsync_failure_removes_partial_lock) ... ok
+test_lock_json_write_failure_removes_partial_lock 
+(test_student_master_writer.StudentMasterWriterTests.test_lock_json_write_failure_removes_partial_lock) ... ok
+test_lock_open_failure_does_not_change_workbook 
+(test_student_master_writer.StudentMasterWriterTests.test_lock_open_failure_does_not_change_workbook) ... ok
+test_lock_released_after_success 
+(test_student_master_writer.StudentMasterWriterTests.test_lock_released_after_success) ... ok
+test_lock_survives_simulated_crash 
+(test_student_master_writer.StudentMasterWriterTests.test_lock_survives_simulated_crash) ... ok
+test_missing_student_does_not_create_row 
+(test_student_master_writer.StudentMasterWriterTests.test_missing_student_does_not_create_row) ... ok
+test_no_database_or_external_service_imports 
+(test_student_master_writer.StudentMasterWriterTests.test_no_database_or_external_service_imports) ... ok
+test_partial_backup_is_removed (test_student_master_writer.StudentMasterWriterTests.test_partial_backup_is_removed) 
+... ok
+test_post_replace_exception_does_not_claim_original_intact 
+(test_student_master_writer.StudentMasterWriterTests.test_post_replace_exception_does_not_claim_original_intact) ... ok
+test_preserve_nonempty_cell (test_student_master_writer.StudentMasterWriterTests.test_preserve_nonempty_cell) ... ok
+test_preserves_calculation_properties 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_calculation_properties) ... ok
+test_preserves_conditional_formatting 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_conditional_formatting) ... ok
+test_preserves_defined_names (test_student_master_writer.StudentMasterWriterTests.test_preserves_defined_names) ... ok
+test_preserves_formula_zero_and_other_sheet 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_formula_zero_and_other_sheet) ... ok
+test_preserves_header_and_footer 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_header_and_footer) ... ok
+test_preserves_hidden_and_very_hidden_sheets 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_hidden_and_very_hidden_sheets) ... ok
+test_preserves_merged_ranges (test_student_master_writer.StudentMasterWriterTests.test_preserves_merged_ranges) ... ok
+test_preserves_outline_grouping (test_student_master_writer.StudentMasterWriterTests.test_preserves_outline_grouping) 
+... ok
+test_preserves_page_breaks_and_print_titles 
+(test_student_master_writer.StudentMasterWriterTests.test_preserves_page_breaks_and_print_titles) ... ok
+test_preserves_page_margins (test_student_master_writer.StudentMasterWriterTests.test_preserves_page_margins) ... ok
+test_preserves_sheet_protection (test_student_master_writer.StudentMasterWriterTests.test_preserves_sheet_protection) 
+... ok
+test_readback_failure_keeps_backup_and_does_not_report_success 
+(test_student_master_writer.StudentMasterWriterTests.test_readback_failure_keeps_backup_and_does_not_report_success) 
+... ok
+test_recover_requires_complete_matching_record 
+(test_student_master_writer.StudentMasterWriterTests.test_recover_requires_complete_matching_record) ... ok
+test_refuse_second_writer (test_student_master_writer.StudentMasterWriterTests.test_refuse_second_writer) ... ok
+test_refuse_when_backup_unverified 
+(test_student_master_writer.StudentMasterWriterTests.test_refuse_when_backup_unverified) ... ok
+test_reject_ambiguous_identity (test_student_master_writer.StudentMasterWriterTests.test_reject_ambiguous_identity) 
+... ok
+test_reject_duplicate_uid (test_student_master_writer.StudentMasterWriterTests.test_reject_duplicate_uid) ... ok
+test_reject_school_code_change (test_student_master_writer.StudentMasterWriterTests.test_reject_school_code_change) 
+... ok
+test_reject_uid_change (test_student_master_writer.StudentMasterWriterTests.test_reject_uid_change) ... ok
+test_reject_unsupported_package_parts 
+(test_student_master_writer.StudentMasterWriterTests.test_reject_unsupported_package_parts) ... ok
+test_reject_wrong_fingerprint (test_student_master_writer.StudentMasterWriterTests.test_reject_wrong_fingerprint) ... 
+ok
+test_reject_xlsm_and_xls_suffix (test_student_master_writer.StudentMasterWriterTests.test_reject_xlsm_and_xls_suffix) 
+... ok
+test_rejects_calc_chain (test_student_master_writer.StudentMasterWriterTests.test_rejects_calc_chain) ... ok
+test_rejects_defined_name_openpyxl_drops 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_defined_name_openpyxl_drops) ... ok
+test_rejects_extension_list (test_student_master_writer.StudentMasterWriterTests.test_rejects_extension_list) ... ok
+test_rejects_external_relationship_target 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_external_relationship_target) ... ok
+test_rejects_sparkline_extension 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_sparkline_extension) ... ok
+test_rejects_unknown_relationship_type 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_unknown_relationship_type) ... ok
+test_rejects_unsupported_content_type 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_unsupported_content_type) ... ok
+test_rejects_workbook_property_that_would_be_dropped 
+(test_student_master_writer.StudentMasterWriterTests.test_rejects_workbook_property_that_would_be_dropped) ... ok
+test_release_wrong_request_id_keeps_lock 
+(test_student_master_writer.StudentMasterWriterTests.test_release_wrong_request_id_keeps_lock) ... ok
+test_reopen_saved_values (test_student_master_writer.StudentMasterWriterTests.test_reopen_saved_values) ... ok
+test_replace_oserror_preserves_original_bytes 
+(test_student_master_writer.StudentMasterWriterTests.test_replace_oserror_preserves_original_bytes) ... ok
+test_stale_lock_is_not_removed_automatically 
+(test_student_master_writer.StudentMasterWriterTests.test_stale_lock_is_not_removed_automatically) ... ok
+test_temporary_save_failure_preserves_original 
+(test_student_master_writer.StudentMasterWriterTests.test_temporary_save_failure_preserves_original) ... ok
+test_validation_failure_does_not_change_workbook 
+(test_student_master_writer.StudentMasterWriterTests.test_validation_failure_does_not_change_workbook) ... ok
+
+----------------------------------------------------------------------
+Ran 209 tests in 36.466s
+
+OK

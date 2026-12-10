@@ -1,0 +1,19 @@
+python : test_create_target_as_inactive_draft 
+(test_subject_wizard_core.SubjectWizardTests.test_create_target_as_inactive_draft) ... ok
+At line:6 char:1
++ python -m unittest discover -s "$wizRoot\tests" -p "test_*.py" -v 2>& ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_create_tar...e_draft) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_duplicate_enrollment_is_rejected 
+(test_subject_wizard_core.SubjectWizardTests.test_duplicate_enrollment_is_rejected) ... ok
+test_invalid_class_rejected (test_subject_wizard_core.SubjectWizardTests.test_invalid_class_rejected) ... ok
+test_lkg_math_baseline_preserved (test_subject_wizard_core.SubjectWizardTests.test_lkg_math_baseline_preserved) ... ok
+test_template_scaffold_does_not_overwrite 
+(test_subject_wizard_core.SubjectWizardTests.test_template_scaffold_does_not_overwrite) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.279s
+
+OK

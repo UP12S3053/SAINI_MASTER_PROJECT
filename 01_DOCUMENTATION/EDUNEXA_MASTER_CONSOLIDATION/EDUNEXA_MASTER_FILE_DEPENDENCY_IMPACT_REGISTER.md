@@ -21,11 +21,11 @@ Data files, workbooks, databases, archives, and images were not opened. Their pr
 
 ## Counts from this scan
 
-- Files registered: 2894
-- Direct relationships: 3372
+- Files registered: 2913
+- Direct relationships: 3381
 - Transitive relationships: 1534
-- Unresolved relationships: 279
-- Impact rows: 485
+- Unresolved relationships: 278
+- Impact rows: 487
 - Critical files: 11
 
 ## Criticality
@@ -1581,6 +1581,20 @@ Each dossier below is limited to files whose role was reviewed. Dependencies are
 - Positive impact: EXPECTED. A reviewed fix stays with this module and the importers listed above. Confidence MEDIUM.
 - Negative impact: a signature or rule change can break the reverse dependencies. Security, authorization, and live-data risk stay HIGH for CRITICAL files because those modules guard sessions, paths, or student fields. Confidence HIGH for the import edge and MEDIUM for the business effect.
 - Regression test: 08_TESTING/BASELINE_SYNTHETIC/test_foundation_guards.py.
+- Rollback: restore only this file from the last reviewed copy. Do not revert unrelated dirty files. Do not open or write a live workbook, database, or photo library. No migration is authorized.
+- Evidence: AST import scan on 2026-11-18. Confidence HIGH for listed project imports.
+
+### F-b4445bd91af8 08_TESTING/BASELINE_SYNTHETIC/test_master_r1_r9_static_guards.py
+
+- Purpose: Synthetic regression module. It must not open a live student store.
+- Domain: tests. Role: test-only. Status: TEST_ONLY. Criticality: HIGH.
+- Direct project dependencies: None confirmed.
+- External or unresolved imports: 0. See the relationship CSV for each target.
+- Reverse dependencies: No confirmed in-repository importer.
+- Interface: definitions _read_text(path); _windll_calls(path); class MasterR1R9StaticGuardTests. environment names EDUNEXA_PLATFORM; EDUNEXA_SAFE_UTILITIES
+- Positive impact: EXPECTED. A reviewed fix stays with this module and the importers listed above. Confidence MEDIUM.
+- Negative impact: a signature or rule change can break the reverse dependencies. Security, authorization, and live-data risk stay HIGH for CRITICAL files because those modules guard sessions, paths, or student fields. Confidence HIGH for the import edge and MEDIUM for the business effect.
+- Regression test: 08_TESTING/BASELINE_SYNTHETIC/test_master_r1_r9_static_guards.py.
 - Rollback: restore only this file from the last reviewed copy. Do not revert unrelated dirty files. Do not open or write a live workbook, database, or photo library. No migration is authorized.
 - Evidence: AST import scan on 2026-11-18. Confidence HIGH for listed project imports.
 
@@ -4491,8 +4505,27 @@ F-280ad40f75a1 | 08_TESTING/BASELINE_SYNTHETIC/test_edunexa_school_master.py | H
 F-3dd960435c53 | 08_TESTING/BASELINE_SYNTHETIC/test_edunexa_school_portal.py | HIGH | TEST_ONLY
 F-dd3932aa7ff5 | 08_TESTING/BASELINE_SYNTHETIC/test_edunexa_school_register.py | HIGH | TEST_ONLY
 F-eaf18014015d | 08_TESTING/BASELINE_SYNTHETIC/test_foundation_guards.py | HIGH | TEST_ONLY
+F-b4445bd91af8 | 08_TESTING/BASELINE_SYNTHETIC/test_master_r1_r9_static_guards.py | HIGH | TEST_ONLY
 F-aa8066f8cd5a | 08_TESTING/BASELINE_SYNTHETIC/test_student_master_writer.py | HIGH | TEST_ONLY
 F-9f90a589d43f | 08_TESTING/CSV_SYNC/test_csv_development.py | UNKNOWN | TEST_ONLY
 F-725f3894b717 | 09_TOOLS/organize_edunexa.bat | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
 F-9d99ff13a1d7 | 09_TOOLS/organize_edunexa.py | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
 F-b33563055168 | README.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-83dc6ef58cb5 | TASK129_DELIVERABLES/baseline_source_hashes.json | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-780ae0314032 | TASK129_DELIVERABLES/discover_sm_bugs_failures.txt | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-075e24c70642 | TASK129_DELIVERABLES/FINAL_OFFLINE_SUITE.txt | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-8202f7db8711 | TASK129_DELIVERABLES/pin_reverify.json | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-40d5a2230c0f | TASK129_DELIVERABLES/repaired_file_hashes.json | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-8f0779c1b07e | TASK129_DELIVERABLES/TASK129_BASELINE_AND_PRESERVATION_REPORT.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-eef635a8955a | TASK129_DELIVERABLES/TASK129_BUG_FIX_REPORT.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-6a5920b8acb4 | TASK129_DELIVERABLES/TASK129_FAILED_AND_BLOCKED_TESTS.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-bd60846ba7a8 | TASK129_DELIVERABLES/TASK129_FINAL_EXECUTIVE_REPORT.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-c25295613f84 | TASK129_DELIVERABLES/TASK129_PROJECT_INVENTORY.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-bee13683cf4a | TASK129_DELIVERABLES/TASK129_REMAINING_RISK_REGISTER.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-7123af3496ee | TASK129_DELIVERABLES/TASK129_ROOT_CAUSE_REGISTER.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-2394a8fef4a0 | TASK129_DELIVERABLES/TASK129_SECURITY_INVARIANT_CHECK.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-ddee87f9c71c | TASK129_DELIVERABLES/TASK129_SHA256_MANIFEST.txt | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-1e004edceeee | TASK129_DELIVERABLES/TASK129_SOURCE_CHANGELOG.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-0005f19b9465 | TASK129_DELIVERABLES/TASK129_TEST_COVERAGE_REPORT.md | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-167dbf5c50e4 | TASK129_DELIVERABLES/TASK129_TEST_SUMMARY.json | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED
+F-424314552128 | TASK129_DELIVERABLES/TASK129_UNIFIED_PATCH.diff | UNKNOWN | LEGACY_COPY_NOT_REVERIFIED

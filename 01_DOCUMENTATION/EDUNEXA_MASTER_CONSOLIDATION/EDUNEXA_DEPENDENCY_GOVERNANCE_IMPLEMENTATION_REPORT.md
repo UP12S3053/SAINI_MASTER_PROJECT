@@ -7,11 +7,11 @@ The register is an evidence index, not a claim that every legacy file was line-r
 
 ## Counts
 
-- Project files discovered and registered: 2894
-- Direct relationships: 3372
+- Project files discovered and registered: 2913
+- Direct relationships: 3381
 - Transitive relationships: 1534
-- Unresolved relationships: 279
-- Impact entries: 485
+- Unresolved relationships: 278
+- Impact entries: 487
 - Critical files: 11
 
 ## Scanner
