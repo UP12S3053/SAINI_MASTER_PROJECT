@@ -15,6 +15,9 @@ SKIP_DIR_NAMES = frozenset(
         "_TASK129_IMPORT",
         # MASTER R1–R9 completion evidence (isolate-local; not project source).
         "_MASTER_R1_R9_EVIDENCE",
+        # Collective R1–R9 closure evidence dumps (isolate-local; not project source).
+        "_COLLECTIVE_R1_R9_EVIDENCE",
+        "COLLECTIVE_R1_R9_DELIVERABLES",
     }
 )
 

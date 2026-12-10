@@ -1,0 +1,57 @@
+{
+    "program":  "COLLECTIVE_R1_R9_SECURITY_CLOSURE",
+    "branch":  "cursor/task129-source-repair-5fa3",
+    "do_not_merge":  true,
+    "pins":  {
+                 "audit_candidate":  {
+                                         "result":  "MATCH",
+                                         "sha256":  "7f5bfa0c997dac431b295b4a5b6bf772d2b4e174388345bbe06605f88ddd7312"
+                                     },
+                 "library_final":  {
+                                       "media":  "MISSING",
+                                       "docs":  "MATCH",
+                                       "sha256":  "88f727ec80b0fd1852d0fe4acaabeae7fcfa581204e88d0b7f0744c2b80409c5",
+                                       "uploads":  "MATCH"
+                                   },
+                 "d_noncanonical":  {
+                                        "result":  "PRESERVED_MATCH",
+                                        "sha256":  "b87007ff14215705693e580758df6f5a01d6f3f09abe77da08753f3c89bd3386"
+                                    }
+             },
+    "pr":  "https://github.com/UP12S3053/SAINI_MASTER_PROJECT/pull/1",
+    "offline_tests":  {
+                          "after_repair_failed":  0,
+                          "first_rerun_failures":  1,
+                          "subject_wizard_core":  5,
+                          "first_failure":  "test_inventory_matches_the_tree_and_ids_are_unique",
+                          "baseline_synthetic":  209,
+                          "after_repair_passed":  214
+                      },
+    "baseline_head":  "99628b26505ac9aff80d75b6e3b3b172d89042a3",
+    "status":  "COLLECTIVE_R1_R9_PROGRAM_COMPLETE — R1–R9 OPEN (R2/R5 BLOCKED AUTH; R3-D2 BLOCKED; R9-G4 MET only) — NO_RUNTIME — NO_MERGE",
+    "invariants":  {
+                       "production":  "NOT",
+                       "Runtime_G1_G2_LIVE":  "NOT_AUTHORIZED",
+                       "network":  "NOT",
+                       "retain_runtime_refusal":  "AFFIRMED",
+                       "AUTH_OS_APPLY":  "NOT",
+                       "auto_merge":  "NOT",
+                       "Security_Approval":  "NOT_GRANTED"
+                   },
+    "residuals":  {
+                      "R3":  "OPEN (D2 BLOCKED)",
+                      "R8":  "OPEN",
+                      "R5":  "OPEN/BLOCKED",
+                      "R2":  "OPEN/BLOCKED",
+                      "R7":  "OPEN",
+                      "R4":  "OPEN",
+                      "R9":  "OPEN (R9-G4 MET)",
+                      "R6":  "OPEN",
+                      "any_closed":  false,
+                      "R1":  "OPEN"
+                  },
+    "isolate":  "D:\\EDUNEXA_TASK129_SOURCE_REPAIR",
+    "windll_call_sites_inventoried":  25,
+    "executor":  "bc-cd868032-84c8-5871-b537-33a67baf6cfb",
+    "recorded_asia_calcutta":  "2026-12-10 23:14:19 IST"
+}
